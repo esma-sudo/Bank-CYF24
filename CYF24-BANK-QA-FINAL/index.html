@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYF 24 Interactive Banking CYF 24</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    :root{--ease-premium:cubic-bezier(.22,1,.36,1);--slow:650ms}
+    a,button,.tile,.panel,.stat,.side-item,.account-item,.feature-image,.review,.primary,.secondary{transition:transform var(--slow) var(--ease-premium),box-shadow var(--slow) var(--ease-premium),background var(--slow) var(--ease-premium),color var(--slow) var(--ease-premium),border-color var(--slow) var(--ease-premium),opacity var(--slow) var(--ease-premium)}
+    button:hover,.primary:hover,.secondary:hover,.tile:hover,.panel:hover,.stat:hover,.feature-image:hover,.review:hover{transform:translateY(-4px)}
+    @keyframes premiumFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
+    @keyframes softPulse{0%,100%{opacity:.55;filter:blur(28px)}50%{opacity:.82;filter:blur(34px)}}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;font-family:"Manrope",Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#020617;color:#fff;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 10% 10%,rgba(59,130,246,.42),transparent 34%),radial-gradient(circle at 80% 5%,rgba(14,165,233,.30),transparent 32%),radial-gradient(circle at 60% 70%,rgba(37,99,235,.28),transparent 36%),linear-gradient(135deg,#020617 0%,#071a3f 45%,#020617 100%)}
+    body:after{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.15));pointer-events:none}
+    .orb{position:absolute;border-radius:999px;filter:blur(28px);opacity:.65;z-index:-1;animation:softPulse 8s var(--ease-premium) infinite}.orb.one{width:260px;height:260px;background:#2563eb;top:120px;right:8%}.orb.two{width:220px;height:220px;background:#38bdf8;top:680px;left:-80px}
+    .header{position:sticky;top:0;z-index:20;background:rgba(2,6,23,.72);backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.12)}
+    .header-inner{max-width:1220px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:18px;background:linear-gradient(135deg,#fff,#bfdbfe);color:#1e3a8a;display:grid;place-items:center;font-weight:950;box-shadow:0 16px 40px rgba(59,130,246,.35)}.brand span{display:block;font-size:12px;color:#bfdbfe}
+    nav{display:flex;gap:20px}nav a,.login-btn{color:#dbeafe;text-decoration:none;font-size:14px}.login-btn{background:#fff;color:#1e3a8a!important;padding:10px 18px;border-radius:16px;font-weight:800}.lang{display:flex;gap:8px;align-items:center}.lang button{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:800;cursor:pointer}.lang button.active{background:#fff;color:#1e3a8a}
+    .hero{position:relative;max-width:1220px;margin:auto;padding:104px 24px 88px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#dbeafe;padding:10px 16px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+    .hero h1{font-family:"Sora","Manrope",sans-serif;font-size:clamp(46px,7vw,82px);line-height:.95;margin:24px 0;letter-spacing:-.06em}.gradient-text{background:linear-gradient(90deg,#fff,#93c5fd,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:19px;color:#cbd5e1;max-width:650px;line-height:1.65}.actions{display:flex;gap:16px;margin-top:34px;flex-wrap:wrap}
+    .primary,.secondary{padding:17px 25px;border-radius:18px;text-decoration:none;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.primary{background:#fff;color:#1e3a8a;box-shadow:0 20px 50px rgba(255,255,255,.18)}.secondary{border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.06)}
+    .trust-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:36px;color:#bfdbfe;font-size:14px}.hero-visual{position:relative;min-height:620px}.glass{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 90px rgba(0,0,0,.38);backdrop-filter:blur(24px)}
+    .phone{animation:premiumFloat 9s var(--ease-premium) infinite;position:absolute;right:20px;top:0;width:330px;border-radius:44px;padding:18px;background:#050b19;border:1px solid rgba(255,255,255,.18);box-shadow:0 35px 90px rgba(0,0,0,.55)}.phone-screen{border-radius:32px;overflow:hidden;background:linear-gradient(180deg,#0f2b66,#061120);padding:18px;min-height:560px}.phone-top{display:flex;align-items:center;justify-content:space-between;color:#bfdbfe;font-size:13px}.balance-card{margin-top:18px;padding:22px;border-radius:28px;background:linear-gradient(135deg,#2563eb,#0f172a);box-shadow:0 18px 42px rgba(37,99,235,.3)}.balance-card span{color:#bfdbfe;font-size:13px}.balance-card strong{display:block;font-size:32px;margin-top:8px}.mini-chart{height:70px;margin-top:18px;background:linear-gradient(160deg,rgba(255,255,255,.16),transparent);border-radius:18px;position:relative;overflow:hidden}.mini-chart svg{position:absolute;inset:0;width:100%;height:100%}.account-list{display:grid;gap:12px;margin-top:18px}.account-item{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.08);cursor:pointer}
+    .bank-card{position:absolute;left:5px;top:250px;width:360px;min-height:225px;border-radius:34px;padding:30px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.02)),linear-gradient(135deg,#60a5fa,#1d4ed8 45%,#0f172a);box-shadow:0 35px 80px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.22);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-7deg)}.bank-card strong{font-size:30px;letter-spacing:5px}.bank-card div{display:flex;justify-content:space-between;color:#dbeafe}.image-card{position:absolute;left:35px;bottom:10px;width:310px;height:190px;border-radius:30px;overflow:hidden;background:url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80') center/cover;border:1px solid rgba(255,255,255,.18);box-shadow:0 25px 70px rgba(0,0,0,.4)}.image-card:after{content:"Business banking";position:absolute;left:20px;bottom:20px;background:rgba(2,6,23,.68);backdrop-filter:blur(12px);padding:10px 14px;border-radius:999px;font-weight:800}
+    .section{padding:96px 24px;position:relative}.section h2{font-family:"Sora","Manrope",sans-serif;text-align:center;font-size:clamp(32px,4vw,48px);margin:0 0 18px;letter-spacing:-.04em}.section-sub{text-align:center;max-width:720px;margin:0 auto 54px;color:#64748b;font-size:18px;line-height:1.65}.dark .section-sub,.blue .section-sub{color:#cbd5e1}.light{background:#fff;color:#0f172a}.dark{background:rgba(2,6,23,.82);color:#fff}.blue{background:linear-gradient(135deg,#0f2b66,#071633);color:#fff}
+    .grid{max-width:1220px;margin:auto;display:grid;gap:24px}.four{grid-template-columns:repeat(4,1fr)}.three{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:repeat(2,1fr)}.tile{background:#f8fafc;border:1px solid #e2e8f0;border-radius:28px;padding:28px;box-shadow:0 18px 50px rgba(15,23,42,.07);transition:.25s ease;cursor:pointer}.tile:hover{transform:translateY(-6px);box-shadow:0 26px 70px rgba(15,23,42,.12)}.tile-icon{width:48px;height:48px;border-radius:18px;background:linear-gradient(135deg,#dbeafe,#2563eb);margin-bottom:18px;display:grid;place-items:center;color:#fff;font-weight:900}
+    .feature-image{min-height:310px;border-radius:34px;overflow:hidden;position:relative;background-size:cover;background-position:center;box-shadow:0 25px 70px rgba(15,23,42,.16);cursor:pointer}.feature-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(2,6,23,.72))}.feature-image span{position:absolute;left:24px;bottom:24px;z-index:1;font-size:24px;font-weight:900;color:#fff}
+    .panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.24)}
+    .client-dashboard{max-width:1220px;margin:auto;display:grid;grid-template-columns:280px 1fr;gap:24px;padding:22px;border-radius:38px}.sidebar{border-radius:28px;padding:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}.side-item{padding:14px 16px;border-radius:16px;margin-bottom:10px;color:#dbeafe;cursor:pointer}.side-item.active{background:#fff;color:#1e3a8a;font-weight:900}.dashboard-main{display:grid;gap:24px}.dash-top{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}.dash-card{border-radius:30px;padding:28px;background:linear-gradient(135deg,#2563eb,#0f172a);border:1px solid rgba(255,255,255,.14)}.dash-card h3{margin:0;color:#bfdbfe;font-size:14px}.dash-card strong{font-size:44px;display:block;margin-top:8px}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.stat{background:rgba(255,255,255,.08);border-radius:24px;padding:20px;cursor:pointer}
+    .transactions{overflow:auto;border-radius:28px;background:rgba(255,255,255,.06)}table{width:100%;border-collapse:collapse}th,td{padding:18px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left}th{color:#bfdbfe;font-size:13px}
+    .login-box{max-width:920px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:24px}.client-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:28px;padding:28px;color:#0f172a}.login-form{background:#fff;border:1px solid #e2e8f0;border-radius:28px;padding:28px;color:#0f172a;box-shadow:0 20px 60px rgba(15,23,42,.08)}
+    .form{max-width:880px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}input,select,textarea{width:100%;padding:16px;border-radius:17px;border:1px solid #dbe3ef;background:#fff;font-family:inherit}.form input:nth-child(n+3),.form select,.form button{grid-column:1/-1}button{
+      position:relative;
+      padding:15px 22px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.18);
+      background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 48%,#172554 100%);
+      color:#fff;
+      font-weight:850;
+      letter-spacing:-.01em;
+      cursor:pointer;
+      box-shadow:0 18px 45px rgba(37,99,235,.28),inset 0 1px 0 rgba(255,255,255,.28);
+      transform:translateY(0) scale(1);
+      overflow:hidden;
+    }
+    button:before,.primary:before,.secondary:before,.login-btn:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,.22),transparent);
+      transform:translateX(-120%);
+      transition:transform 800ms var(--ease-premium);
+    }
+    button:hover:before,.primary:hover:before,.secondary:hover:before,.login-btn:hover:before{transform:translateX(120%)}
+    button:hover{
+      transform:translateY(-2px) scale(1.015);
+      box-shadow:0 24px 65px rgba(37,99,235,.36),inset 0 1px 0 rgba(255,255,255,.34);
+      filter:saturate(1.08);
+    }
+    button:active{transform:translateY(1px) scale(.992);box-shadow:0 12px 32px rgba(37,99,235,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+    .primary,.login-btn{
+      position:relative;
+      background:linear-gradient(135deg,#ffffff,#e0f2fe)!important;
+      color:#172554!important;
+      border:1px solid rgba(147,197,253,.9)!important;
+      box-shadow:0 18px 48px rgba(147,197,253,.24),inset 0 1px 0 rgba(255,255,255,.9)!important;
+      overflow:hidden;
+    }
+    .primary:hover,.login-btn:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 26px 70px rgba(147,197,253,.34),inset 0 1px 0 rgba(255,255,255,1)!important}
+    .primary:active,.login-btn:active{transform:translateY(1px) scale(.992)}
+    .secondary,.outline{
+      position:relative;
+      background:rgba(255,255,255,.08)!important;
+      border:1px solid rgba(255,255,255,.20)!important;
+      box-shadow:0 18px 48px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18)!important;
+      overflow:hidden;
+    }
+    .secondary:hover,.outline:hover{background:rgba(255,255,255,.13)!important;transform:translateY(-2px) scale(1.01)}
+    .secondary:active,.outline:active{transform:translateY(1px) scale(.992)}.outline{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}.error{display:none;color:#dc2626;margin-top:12px;font-weight:700}.success{display:none;color:#16a34a;margin-top:12px;font-weight:700}.hidden{display:none!important}
+    .review{background:#f8fafc;border:1px solid #e2e8f0;border-radius:30px;padding:30px;box-shadow:0 18px 50px rgba(15,23,42,.07)}.review-top{display:flex;gap:14px;align-items:center;margin-bottom:18px}.review-avatar{width:54px;height:54px;border-radius:50%;background-size:cover;background-position:center}.review span{display:block;color:#1d4ed8;font-size:14px}.review p{color:#475569;line-height:1.65}
+    .app-showcase{max-width:1220px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.app-img{min-height:430px;border-radius:42px;background:url('https://images.unsplash.com/photo-1556155092-490a1ba16284?auto=format&fit=crop&w=1100&q=80') center/cover;box-shadow:0 30px 90px rgba(0,0,0,.35);position:relative;overflow:hidden}.app-img:after{content:"CYF 24 Mobile Banking";position:absolute;left:28px;bottom:28px;background:rgba(2,6,23,.72);padding:14px 18px;border-radius:999px;font-weight:900;backdrop-filter:blur(14px)}
+
+    .partners-strip{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+    .partner-card{background:#fff;border:1px solid #e2e8f0;border-radius:32px;padding:30px;box-shadow:0 24px 70px rgba(15,23,42,.08);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .visa-logo{font-family:Arial Black,Arial,sans-serif;font-size:52px;letter-spacing:-4px;color:#1434CB;line-height:1}
+    .card-gallery{max-width:1220px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .cyf-card-preview{min-height:220px;border-radius:34px;padding:28px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 80px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.22);position:relative;overflow:hidden}
+    .cyf-card-preview:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 32%);transform:translate(35%,-20%)}
+    .cyf-card-preview strong{font-size:28px;letter-spacing:4px;position:relative}.cyf-card-preview div{position:relative}.card-blue{background:linear-gradient(135deg,#60a5fa,#1d4ed8 48%,#020617)}.card-black{background:linear-gradient(135deg,#1f2937,#020617)}.card-white{background:linear-gradient(135deg,#eff6ff,#93c5fd 42%,#1e3a8a)}
+    .doc-checklist{max-width:1080px;margin:40px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .doc-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:22px;padding:18px}
+
+
+    .account-topbar{
+      max-width:1220px;
+      margin:0 auto 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      padding:18px 20px;
+      border-radius:28px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      backdrop-filter:blur(18px);
+      box-shadow:0 20px 60px rgba(0,0,0,.22);
+    }
+    .account-topbar-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .account-topbar-actions button{width:auto;padding:12px 18px}
+    .registration-modal{
+      width:min(980px,100%);
+      background:linear-gradient(180deg,#ffffff,#f8fafc);
+      color:#0f172a;
+      border-radius:36px;
+      padding:0;
+      overflow:hidden;
+      box-shadow:0 35px 120px rgba(0,0,0,.48);
+    }
+    .registration-head{
+      padding:34px;
+      background:radial-gradient(circle at 20% 0%,rgba(37,99,235,.28),transparent 38%),linear-gradient(135deg,#172554,#1d4ed8);
+      color:#fff;
+    }
+    .registration-head h3{font-family:"Sora","Manrope",sans-serif;font-size:34px;margin:0 0 10px}
+    .step-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+    .step-pill{padding:12px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:800;text-align:center}
+    .registration-body{padding:34px}
+    .reg-section-title{font-size:20px;font-weight:900;margin:0 0 16px}
+    .premium-form{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .premium-form .full{grid-column:1/-1}
+    .premium-form input,.premium-form select{background:#fff;border:1px solid #dbe3ef;box-shadow:0 12px 34px rgba(15,23,42,.06)}
+    .document-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .document-box{padding:15px;border-radius:18px;background:#eef6ff;border:1px solid #bfdbfe;font-size:14px}
+    @media(max-width:700px){.premium-form,.document-grid,.step-row{grid-template-columns:1fr}}
+
+
+    .bank-onboarding{width:min(1080px,100%);background:#f8fafc;color:#0f172a;border-radius:32px;overflow:hidden;box-shadow:0 30px 100px rgba(2,6,23,.42)}
+    .bank-onboarding-head{padding:30px;background:linear-gradient(135deg,#0f2b66,#2563eb);color:#fff}
+    .bank-onboarding-head h3{font-family:"Sora","Manrope",sans-serif;font-size:34px;margin:0 0 10px}
+    .onboarding-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px}
+    .onboarding-step{padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);font-size:12px;font-weight:900;text-align:center}
+    .onboarding-step.active{background:#fff;color:#1d4ed8}
+    .bank-onboarding-body{padding:30px}
+    .bank-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .bank-form-grid .full{grid-column:1/-1}
+    .field-card{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:18px;box-shadow:0 14px 36px rgba(15,23,42,.06)}
+    .upload-zone{position:relative;border:2px dashed #93c5fd;background:#eff6ff;border-radius:24px;padding:22px;min-height:170px;display:grid;place-items:center;text-align:center;overflow:hidden}
+    .upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .upload-zone img{max-width:100%;max-height:160px;border-radius:18px;box-shadow:0 14px 40px rgba(15,23,42,.16)}
+    .upload-label{font-weight:900;color:#1d4ed8}
+    .onboarding-actions{display:flex;justify-content:space-between;gap:14px;margin-top:26px;flex-wrap:wrap}
+    .onboarding-actions button{width:auto}
+    .kyc-preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .admin-doc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
+    .admin-doc-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:18px}
+    .admin-doc-card img{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:16px;margin-top:12px}
+    @media(max-width:760px){.bank-form-grid,.kyc-preview-grid,.admin-doc-grid,.onboarding-progress{grid-template-columns:1fr}}
+
+    .faq{max-width:920px;margin:auto;display:grid;gap:14px}.faq p{border:1px solid #e2e8f0;border-radius:22px;padding:20px;background:#f8fafc;margin:0;cursor:pointer}
+    footer{background:#000;text-align:center;padding:54px 24px;color:#94a3b8}footer strong{color:#fff;font-size:22px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.74);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.modal{width:min(720px,100%);max-height:88vh;overflow:auto;background:#fff;color:#0f172a;border-radius:30px;padding:30px;box-shadow:0 30px 100px rgba(0,0,0,.5)}.modal h3{font-size:30px;margin:0 0 12px}.modal .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.modal-actions button{width:auto}.toast{position:fixed;right:22px;bottom:22px;z-index:120;background:#fff;color:#0f172a;border-radius:18px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:none;max-width:360px}.status-pill{display:inline-flex;padding:8px 12px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:900;font-size:13px}.danger-pill{background:#fee2e2;color:#991b1b}.activity{display:grid;gap:10px}.activity div{background:rgba(255,255,255,.07);border-radius:18px;padding:14px}.card-status{display:inline-flex;margin-top:8px;padding:8px 12px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:900}.card-status.frozen{background:#fee2e2;color:#991b1b}
+    @media(max-width:980px){.hero,.app-showcase,.client-dashboard,.dash-top,.login-box,.partners-strip{grid-template-columns:1fr}.hero-visual{min-height:760px}.phone{right:50%;transform:translateX(50%)}.bank-card{top:520px;left:50%;transform:translateX(-50%) rotate(-5deg)}.image-card{display:none}.four,.three,.two{grid-template-columns:1fr 1fr}nav{display:none}}
+    @media(max-width:640px){.four,.three,.two,.form,.stat-grid,.modal .row,.card-gallery,.doc-checklist{grid-template-columns:1fr}.header-inner{flex-wrap:wrap}.phone{width:300px}.bank-card{width:300px}}
+  
+    /* FAST PERFORMANCE MODE */
+    :root{--ease-premium:cubic-bezier(.2,.8,.2,1);--slow:220ms!important}
+    *,*::before,*::after{scroll-behavior:auto!important}
+    a,button,.tile,.panel,.stat,.side-item,.account-item,.feature-image,.review,.primary,.secondary,.login-btn{
+      transition:transform 180ms ease,box-shadow 180ms ease,background 180ms ease,color 180ms ease,border-color 180ms ease!important;
+    }
+    .orb,.phone{animation:none!important}
+    button:hover,.primary:hover,.secondary:hover,.tile:hover,.panel:hover,.stat:hover,.feature-image:hover,.review:hover{transform:translateY(-1px)!important}
+    button:active,.primary:active,.secondary:active{transform:translateY(1px) scale(.99)!important}
+
+  
+    /* ULTRA FAST UI MODE */
+    :root{--slow:120ms!important}
+    html{scroll-behavior:auto!important}
+    *,*::before,*::after{animation-duration:120ms!important;transition-duration:120ms!important}
+    .orb,.phone{animation:none!important}
+    .modal-backdrop{backdrop-filter:blur(3px)!important}
+    button:hover,.primary:hover,.secondary:hover,.tile:hover,.panel:hover,.stat:hover,.feature-image:hover,.review:hover{transform:translateY(-1px)!important}
+
+  </style>
+</head>
+<body>
+<div class="orb one"></div><div class="orb two"></div>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand"><div class="logo">CYF</div><div><strong>CYF 24</strong><span>British Digital Bank</span></div></div>
+    <nav><a href="#features" data-i18n="navFeatures">Features</a><a href="#dashboard" data-i18n="navDashboard">Dashboard</a><a href="#cards" data-i18n="navCards">Cards</a><a href="#payments" data-i18n="navPayments">Payments</a><a href="#security" data-i18n="navSecurity">Security</a></nav>
+    <div class="lang"><button id="enBtn" class="active" onclick="setLang('en')">EN</button><button id="plBtn" onclick="setLang('pl')">PL</button><a href="javascript:void(0)" onclick="openLoginModal()" class="login-btn" data-i18n="login">Login</a></div>
+  </div>
+</header>
+
+<main id="publicSite">
+<section class="hero">
+  <div>
+    <p class="badge" data-i18n="badge">✦ Premium UK Fintech Experience</p>
+    <h1><span class="gradient-text" data-i18n="heroHighlight">Premium digital banking</span> <span data-i18n="heroRest">for a borderless world</span></h1>
+    <p class="lead" data-i18n="heroSub">CYF 24 is a modern British digital bank concept with premium accounts, global transfers, cards, savings, investments, loans, compliance workflows, and a complete client dashboard.</p>
+    <div class="actions"><button class="primary" onclick="openRegistrationModal()" data-i18n="openAccount">Open Account</button><button class="secondary" onclick="openModal('featuresCYF 24')" data-i18n="exploreFeatures">Explore Features</button><a href="#dashboard" class="secondary" data-i18n="viewDashboard">View Dashboard</a></div>
+    <div class="trust-row"><span data-i18n="trust1">✓ Bank-grade security</span><span data-i18n="trust2">✓ Global payments</span><span data-i18n="trust3">✓ Premium cards</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="phone"><div class="phone-screen"><div class="phone-top"><span>CYF 24</span><span>● ● ●</span></div><div class="balance-card"><span data-i18n="totalBalance">Total Balance</span><strong id="phoneBalance">£24,580.40</strong><div class="mini-chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path d="M0,75 C45,55 55,30 90,45 C130,65 150,10 190,22 C230,35 240,70 300,28" fill="none" stroke="white" stroke-width="5" opacity=".95"/></svg></div></div><div class="account-list"><div class="account-item" onclick="openModal('accountDetails')"><span>GB/GBP Account</span><strong id="phoneGbp">£12,840</strong></div><div class="account-item" onclick="openModal('accountDetails')"><span>EUR Account</span><strong id="phoneEur">€6,420</strong></div><div class="account-item" onclick="openModal('investmentModal')"><span>Investments</span><strong>£5,320</strong></div><div class="account-item" onclick="openModal('cardModal')"><span>Virtual Card</span><strong id="phoneCardStatus">Active</strong></div></div></div></div>
+    <div class="bank-card" onclick="openModal('cardModal')"><span>CYF 24 VISA Ultra Metal</span><strong>**** 2488</strong><div><span>VALID 12/30</span><span>VISA</span></div></div><div class="image-card" onclick="openModal('businessModal')"></div>
+  </div>
+</section>
+
+<section id="features" class="section light">
+  <h2 data-i18n="ecosystemTitle">Complete Banking Ecosystem</h2>
+  <p class="section-sub" data-i18n="ecosystemSub">A premium digital finance platform with everything clients expect from a modern fintech bank.</p>
+  <div class="grid four">
+    <div class="tile" onclick="openModal('accountDetails')"><div class="tile-icon">01</div><h3 data-i18n="personalBanking">Personal Banking</h3><p data-i18n="personalBankingText">Modern current accounts, savings vaults, analytics, and instant payments.</p></div>
+    <div class="tile" onclick="openModal('businessModal')"><div class="tile-icon">02</div><h3 data-i18n="businessBanking">Business Banking</h3><p data-i18n="businessBankingText">Cards, invoices, team accounts, payment links, and international transfers.</p></div>
+    <div class="tile" onclick="openModal('investmentModal')"><div class="tile-icon">03</div><h3 data-i18n="wealthCrypto">Wealth & Crypto</h3><p data-i18n="wealthCryptoText">Stocks, ETFs, crypto, savings, recurring investments, and portfolio insights.</p></div>
+    <div class="tile" onclick="openModal('securityModal')"><div class="tile-icon">04</div><h3 data-i18n="securityCenter">Security Center</h3><p data-i18n="securityCenterText">2FA, biometric login, fraud alerts, device control, and card freeze.</p></div>
+  </div>
+</section>
+
+<section class="section light">
+  <div class="grid three">
+    <div class="feature-image" onclick="openModal('supportModal')" style="background-image:url('https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=1000&q=80')"><span data-i18n="premiumSupport">Premium support</span></div>
+    <div class="feature-image" onclick="openModal('smartFinanceModal')" style="background-image:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80')"><span data-i18n="smartFinance">Smart finance</span></div>
+    <div class="feature-image" onclick="openModal('businessModal')" style="background-image:url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=1000&q=80')"><span data-i18n="businessTools">Business tools</span></div>
+  </div>
+</section>
+
+
+<section id="partners" class="section light">
+  <h2>Partners & Card Network</h2>
+  <p class="section-sub">CYF 24 card designs are presented as CYF 24 VISA cards for the website concept. Final use of VISA branding requires approval from the relevant card issuer/network agreements.</p>
+  <div class="partners-strip">
+    <div class="partner-card">
+      <div>
+        <h3>Payment Network Partner</h3>
+        <p>Global card payments, online purchases, and digital wallet compatibility.</p>
+      </div>
+      <div class="visa-logo">VISA</div>
+    </div>
+    <div class="partner-card">
+      <div>
+        <h3>CYF 24 Cards</h3>
+        <p>Premium customer cards branded for personal, business, and ultra clients.</p>
+      </div>
+      <button onclick="openModal('cardModal')">Manage Cards</button>
+    </div>
+  </div>
+  <div class="card-gallery" style="margin-top:30px">
+    <div class="cyf-card-preview card-blue"><div>CYF 24 VISA Personal</div><strong>**** 1024</strong><div>GBP ACCOUNT • VISA</div></div>
+    <div class="cyf-card-preview card-black"><div>CYF 24 VISA Business</div><strong>**** 7788</strong><div>BUSINESS • VISA</div></div>
+    <div class="cyf-card-preview card-white"><div>CYF 24 VISA Ultra</div><strong>**** 2488</strong><div>PREMIUM • VISA</div></div>
+  </div>
+</section>
+
+<section id="login" class="section light" style="display:none">
+  <h2 data-i18n="clientLoginTitle">Client Login</h2>
+  <p class="section-sub" data-i18n="clientLoginSub">Sign in to your CYF 24 account or create a new account.</p>
+  <div class="login-box" style="grid-template-columns:1fr;max-width:560px">
+    <div class="login-form">
+      <input id="email" placeholder="Email or Account ID">
+      <input id="password" placeholder="Password" type="password">
+      <button onclick="loginRouter()" data-i18n="loginSecurely">Login Securely</button>
+      <p style="margin-top:14px;color:#64748b;font-size:13px">Secure access to your online banking.</p>
+      <button type="button" onclick="openRegistrationModal()" class="outline" style="margin-top:14px;color:#0f172a;background:linear-gradient(145deg,#ffffff,#e0f2fe)" data-i18n="createAccountBtn">Create New Account</button>
+      <p id="loginSuccess" class="success" data-i18n="loginSuccess">Success. Opening client dashboard...</p>
+      <p id="loginError" class="error" data-i18n="loginError">Wrong email or password.</p>
+      <p style="margin-top:18px;color:#64748b;font-size:14px"></p>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="section dark">
+  <h2 data-i18n="dashboardTitle">Premium Client Dashboard</h2>
+  <p class="section-sub" data-i18n="dashboardSub">A polished account experience for balances, cards, payments, investments, compliance, and live support.</p>
+  <div class="client-dashboard glass">
+    <aside class="sidebar">
+      <div class="side-item active" onclick="setPublicDash('overview')" data-i18n="overview">Overview</div><div class="side-item" onclick="openModal('accountDetails')" data-i18n="accounts">Accounts</div><div class="side-item" onclick="openModal('cardModal')" data-i18n="cards">Cards</div><div class="side-item" onclick="openModal('transferModal')" data-i18n="transfers">Transfers</div><div class="side-item" onclick="openModal('investmentModal')" data-i18n="investments">Investments</div><div class="side-item" onclick="openModal('securityModal')" data-i18n="security">Security</div><div class="side-item" onclick="openModal('supportModal')" data-i18n="support">Support</div>
+    </aside>
+    <main class="dashboard-main">
+      <div class="dash-top"><div class="dash-card"><h3 data-i18n="totalWealth">Total Wealth</h3><strong id="publicTotal">£84,920.72</strong><p data-i18n="growth">+8.6% portfolio growth this quarter</p></div><div class="panel"><h3 data-i18n="quickActions">Quick Actions</h3><div class="stat-grid"><div class="stat" onclick="openModal('transferModal')" data-i18n="send">Send</div><div class="stat" onclick="openModal('exchangeModal')" data-i18n="exchange">Exchange</div><div class="stat" onclick="toggleCard()" data-i18n="freeze">Freeze</div></div></div></div>
+      <div class="stat-grid"><div class="stat" onclick="openModal('accountDetails')"><strong id="publicGbp">£12,840</strong><br>GB/GBP Account</div><div class="stat" onclick="openModal('exchangeModal')"><strong id="publicEur">€6,420</strong><br>EUR Account</div><div class="stat" onclick="openModal('investmentModal')"><strong>£5,320</strong><br>Stocks & ETFs</div></div>
+      <div class="transactions"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody id="publicTxBody"></tbody></table></div>
+    </main>
+  </div>
+</section>
+
+<section id="register" class="section light">
+  <h2 data-i18n="registerTitle">Open Your CYF 24 Account</h2>
+  <p class="section-sub" data-i18n="registerSub">Start a premium onboarding flow for GB/GBP and EUR accounts with identity verification.</p>
+  <div style="max-width:760px;margin:auto;text-align:center">
+    <button onclick="openRegistrationModal()" data-i18n="startApplication">Start Account Application</button>
+  </div>
+</section>
+
+<section id="payments" class="section blue"><h2 data-i18n="paymentsTitle">Global Payments & Currency Exchange</h2><p class="section-sub" data-i18n="paymentsSub">Multi-currency wallets, fast transfers, and international payment rails.</p><div class="grid three"><div class="panel" onclick="openModal('exchangeModal')"><h3>Multi-Currency</h3><p>GBP, EUR, USD, PLN accounts with instant wallet switching.</p><button data-i18n="exchange">Exchange</button></div><div class="panel" onclick="openModal('exchangeModal')"><h3>Live FX</h3><p>Transparent currency conversion with premium analytics.</p><button>Convert Currency</button></div><div class="panel" onclick="openModal('transferModal')"><h3>IBAN / SWIFT / SEPA</h3><p>International payment infrastructure for personal and business clients.</p><button>Send Transfer</button></div></div></section>
+
+<section id="cards" class="section light"><h2 data-i18n="cardsTitle">Cards & Digital Wallet</h2><p class="section-sub" data-i18n="cardsSub">Virtual cards, premium metal cards, subscriptions control, and instant freeze.</p><div class="grid four"><div class="tile" onclick="createVirtualCard()"><h3>Virtual Cards</h3><p>Create secure online cards in seconds.</p><button>Create Card</button></div><div class="tile" onclick="toggleCard()"><h3>Freeze / Unfreeze</h3><p>Control your card instantly from the app.</p><button id="publicCardBtn">Freeze Card</button></div><div class="tile" onclick="openModal('walletModal')"><h3>Apple Pay / Google Pay</h3><p>Tap to pay globally with secure wallet support.</p><button>Add to Wallet</button></div><div class="tile" onclick="openModal('cardModal')"><h3>Premium Metal Cards</h3><p>Exclusive card design for premium members.</p><button>Manage Card</button></div></div></section>
+
+<section class="section dark"><div class="app-showcase"><div><h2 style="text-align:left" data-i18n="mobileTitle">Mobile-first banking experience</h2><p class="section-sub" style="text-align:left;margin-left:0" data-i18n="mobileSub">A modern app-style interface for everyday banking, cards, investments, loans, and support.</p><div class="grid two" style="margin:0"><div class="panel" onclick="showToast('Notifications enabled for client account.')">Real-time notifications</div><div class="panel" onclick="openModal('securityModal')">Secure device management</div><div class="panel" onclick="openModal('savingsModal')">Savings automation</div><div class="panel" onclick="openModal('supportModal')">Live customer chat</div></div></div><div class="app-img" onclick="loginRouter()"></div></div></section>
+
+<section id="security" class="section blue"><h2 data-i18n="securityTitle">Admin, Compliance & Security</h2><p class="section-sub" data-i18n="securitySub">Built with digital bank operations in mind: KYC, AML, fraud monitoring, GDPR, and admin workflows.</p><div class="grid three"><div class="panel" onclick="openModal('kycModal')">Customer Verification (KYC)</div><div class="panel" onclick="openModal('amlModal')">AML Monitoring</div><div class="panel" onclick="openModal('fraudModal')">Fraud Alerts & Risk Engine</div><div class="panel" onclick="openModal('gdprModal')">GDPR Data Controls</div><div class="panel" onclick="openModal('auditModal')">Audit Logs</div><div class="panel" onclick="openModal('adminModal')">Role-Based Admin Access</div></div></section>
+
+<section class="section light"><h2 data-i18n="reviewsTitle">Trusted by digital banking clients</h2><p class="section-sub" data-i18n="reviewsSub">A premium brand experience supported by clean visual design and client trust.</p><div class="grid three"><div class="review" onclick="openModal('reviewModal')"><div class="review-top"><div class="review-avatar" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80')"></div><div><strong>Sarah M.</strong><span>Premium Client</span></div></div><p>“CYF 24 feels fast, elegant, and secure — exactly what I expect from a modern bank.”</p></div><div class="review" onclick="openModal('reviewModal')"><div class="review-top"><div class="review-avatar" style="background-image:url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80')"></div><div><strong>Jakub K.</strong><span>Business Client</span></div></div><p>“Intuicyjna bankowość cyfrowa z bardzo dobrym panelem firmowym i przelewami międzynarodowymi.”</p></div><div class="review" onclick="openModal('reviewModal')"><div class="review-top"><div class="review-avatar" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80')"></div><div><strong>Daniel R.</strong><span>Founder</span></div></div><p>“The business tools, cards, and payment features make global operations much easier.”</p></div></div></section>
+
+
+<section id="company-record" class="section light">
+  <h2>Company Information</h2>
+  <p class="section-sub">Official company record displayed for transparency. This is a Companies House record, not a statement of banking authorisation.</p>
+  <div class="grid two">
+    <div class="tile" onclick="openModal('companyRecordModal')">
+      <div class="tile-icon">UK</div>
+      <h3>CYF SOLUTION LTD</h3>
+      <p><strong>Company number:</strong> 15936230</p>
+      <p><strong>Register:</strong> Companies House</p>
+      <p><strong>Status shown on public record:</strong> Dissolved</p>
+      <button type="button">View Company Record</button>
+    </div>
+    <div class="tile" onclick="openModal('regulatoryNoticeModal')">
+      <div class="tile-icon">⚖</div>
+      <h3>Regulatory Notice</h3>
+      <p>Companies House registration is not the same as FCA or PRA banking authorisation.</p>
+      <p>This client website must not present CYF 24 as a licensed bank unless proper regulatory approval exists.</p>
+      <button type="button">Read Notice</button>
+    </div>
+  </div>
+</section>
+
+<section class="section light"><h2>FAQ / Legal / Regulatory</h2><div class="faq"><p onclick="openModal('faqAccount')"><strong>How do I open an account?</strong> Register online and complete identity verification.</p><p onclick="openModal('faqTransfers')"><strong>International transfers?</strong> SWIFT, SEPA, IBAN, and Faster Payments.</p><p onclick="openModal('securityModal')"><strong>Security?</strong> Biometric login, 2FA, encrypted infrastructure, card freeze, and fraud monitoring.</p><p onclick="openModal('gdprModal')"><strong>Compliance?</strong> Built around KYC, AML, GDPR, audit logs, and responsible banking workflows.</p></div></section>
+</main>
+
+<main id="privateDashboard" class="hidden">
+<section class="section dark" style="min-height:100vh">
+  <div class="account-topbar">
+    <div>
+      <p class="badge" data-i18n="privateArea">Private Client Area</p>
+      <h2 style="text-align:left;margin:16px 0 0" data-i18n="welcome">Welcome back, Michael Carter</h2>
+    </div>
+    <div class="account-topbar-actions">
+      <button onclick="goHome()" class="outline" data-i18n="homeBtn">Home</button>
+      <button onclick="logout()" data-i18n="logout">Logout</button>
+    </div>
+  </div>
+  <div class="client-dashboard glass">
+    <aside class="sidebar">
+      <div class="side-item active" onclick="showPrivatePage('overview')" data-i18n="overview">Overview</div><div class="side-item" onclick="showPrivatePage('accounts')" data-i18n="accounts">Accounts</div><div class="side-item" onclick="showPrivatePage('cards')" data-i18n="cards">Cards</div><div class="side-item" onclick="showPrivatePage('transfers')" data-i18n="transfers">Transfers</div><div class="side-item" onclick="showPrivatePage('investments')" data-i18n="investments">Investments</div><div class="side-item" onclick="showPrivatePage('security')" data-i18n="security">Security</div><div class="side-item" onclick="showPrivatePage('support')" data-i18n="support">Support</div>
+    </aside>
+    <main class="dashboard-main" id="privateContent"></main>
+  </div>
+</section>
+</main>
+
+
+<main id="adminPanel" class="hidden">
+<section class="section dark" style="min-height:100vh">
+  <div class="account-topbar">
+    <div>
+      <p class="badge">Admin Control Center</p>
+      <h2 style="text-align:left;margin:16px 0 0" data-i18n="adminCenter">CYF 24 Administration Panel</h2>
+      <p class="section-sub" style="text-align:left;margin:12px 0 0" data-i18n="adminSub">Client verification, account data, transactions, notifications, and compliance workflow.</p>
+    </div>
+    <div class="account-topbar-actions">
+      <button onclick="goHome()" class="outline" data-i18n="homeBtn">Home</button>
+      <button onclick="logoutAdmin()" data-i18n="logout">Logout</button>
+    </div>
+  </div>
+
+  <div class="client-dashboard glass">
+    <aside class="sidebar">
+      <div class="side-item active" onclick="showAdminPage('verification')" data-i18n="verification">Verification</div>
+      <div class="side-item" onclick="showAdminPage('documents')">KYC Documents</div>
+      <div class="side-item" onclick="showAdminPage('documents')">KYC Documents</div>
+      <div class="side-item" onclick="showAdminPage('clients')" data-i18n="clientData">Client Data</div>
+      <div class="side-item" onclick="showAdminPage('accounts')" data-i18n="accounts">Accounts</div>
+      <div class="side-item" onclick="showAdminPage('transactions')" data-i18n="transactions">Transactions</div>
+      <div class="side-item" onclick="showAdminPage('notifications')" data-i18n="notifications">Notifications</div>
+      <div class="side-item" onclick="showAdminPage('risk')" data-i18n="riskAml">Risk / AML</div>
+      <div class="side-item" onclick="showAdminPage('audit')" data-i18n="auditLog">Audit Log</div>
+    </aside>
+    <main class="dashboard-main" id="adminContent"></main>
+  </div>
+</section>
+</main>
+
+<footer><strong>CYF 24 British Digital Bank</strong><p>Personal Banking • Business Banking • Wealth • Crypto • Security • Global Payments</p><small>© 2026 CYF 24. All rights reserved. All rights reserved.</small></footer>
+
+<div id="modalBackdrop" class="modal-backdrop" onclick="backdropClose(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+let state = {
+  gbp: 12840,
+  eur: 6420,
+  investments: 5320,
+  total: 84920.72,
+  cardFrozen: false,
+  virtualCards: 1,
+  savingsGoal: 2400,
+  tx: [
+    ["28 Apr","Apple Store London","Card Payment","-£1,249.00"],
+    ["27 Apr","Salary Deposit","Bank Transfer","+£4,800.00"],
+    ["26 Apr","EUR Exchange","FX","€1,200"],
+    ["25 Apr","ETF Purchase","Investment","-£850.00"]
+  ],
+  activity: ["Client access created", "2FA enabled", "Premium card activated"]
+};
+
+function slowScrollToId(id){
+  const target=document.getElementById(id);
+  if(!target) return;
+  const start=window.scrollY;
+  const end=target.getBoundingClientRect().top + start - 82;
+  const distance=end-start;
+  const duration=260;
+  let startTime=null;
+  function step(ts){
+    if(!startTime) startTime=ts;
+    const p=Math.min((ts-startTime)/duration,1);
+    const eased=1-Math.pow(1-p,3);
+    window.scrollTo(0,start+distance*eased);
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const translations = {
+  en: {
+    navFeatures:"Features", navDashboard:"Dashboard", navCards:"Cards", navPayments:"Payments", navSecurity:"Security", login:"Login",
+    badge:"✦ Premium UK Fintech Experience", heroHighlight:"Premium digital banking", heroRest:"for a borderless world",
+    heroSub:"CYF 24 is a modern British digital bank concept with premium accounts, global transfers, cards, savings, investments, loans, compliance workflows, and a complete client dashboard.",
+    openAccount:"Open Account", exploreFeatures:"Explore Features", viewDashboard:"View Dashboard", trust1:"✓ Bank-grade security", trust2:"✓ Global payments", trust3:"✓ Premium cards", totalBalance:"Total Balance",
+    ecosystemTitle:"Complete Banking Ecosystem", ecosystemSub:"A premium digital finance platform with everything clients expect from a modern fintech bank.",
+    personalBanking:"Personal Banking", personalBankingText:"Modern current accounts, savings vaults, analytics, and instant payments.",
+    businessBanking:"Business Banking", businessBankingText:"Cards, invoices, team accounts, payment links, and international transfers.",
+    wealthCrypto:"Wealth & Crypto", wealthCryptoText:"Stocks, ETFs, crypto, savings, recurring investments, and portfolio insights.",
+    securityCenter:"Security Center", securityCenterText:"2FA, biometric login, fraud alerts, device control, and card freeze.",
+    premiumSupport:"Premium support", smartFinance:"Smart finance", businessTools:"Business tools",
+    clientLoginTitle:"Client Login", clientLoginSub:"Sign in to your CYF 24 account or create a new account.", createAccountBtn:"Create New Account", clientAccount:"Client access", clientNote:"Secure access for CYF 24 clients.", loginSecurely:"Login Securely", loginSuccess:"Success. Opening client dashboard...", loginError:"Wrong email or password.",
+    dashboardTitle:"Premium Client Dashboard", dashboardSub:"A polished account experience for balances, cards, payments, investments, compliance, and live support.",
+    overview:"Overview", accounts:"Accounts", cards:"Cards", transfers:"Transfers", investments:"Investments", security:"Security", support:"Support",
+    totalWealth:"Total Wealth", growth:"+8.6% portfolio growth this quarter", quickActions:"Quick Actions", send:"Send", exchange:"Exchange", freeze:"Freeze",
+    registerTitle:"Register Your CYF 24 Account", registerSub:"A clean onboarding flow with identity verification and account type selection.", startKyc:"Create Account & Start KYC",
+    paymentsTitle:"Global Payments & Currency Exchange", paymentsSub:"Multi-currency wallets, fast transfers, and international payment rails.",
+    cardsTitle:"Cards & Digital Wallet", cardsSub:"Virtual cards, premium metal cards, subscriptions control, and instant freeze.",
+    mobileTitle:"Mobile-first banking experience", mobileSub:"A modern app-style interface for everyday banking, cards, investments, loans, and support.",
+    securityTitle:"Admin, Compliance & Security", securitySub:"Built with digital bank operations in mind: KYC, AML, fraud monitoring, GDPR, and admin workflows.",
+    reviewsTitle:"Trusted by digital banking clients", reviewsSub:"A premium brand experience supported by clean visual design and client trust.",
+    privateBadge:"Private Client Area", welcome:"Welcome back, Michael Carter", logout:"Logout", freezeCard:"Freeze Card", sendMoney:"Send Money", exchangeMoney:"Exchange", supportTicket:"Support"
+  },
+  pl: {
+    navFeatures:"Funkcje", navDashboard:"Panel", navCards:"Karty", navPayments:"Płatności", navSecurity:"Bezpieczeństwo", login:"Logowanie",
+    badge:"✦ Premium brytyjski fintech", heroHighlight:"Premium bankowość cyfrowa", heroRest:"dla świata bez granic",
+    heroSub:"CYF 24 to nowoczesna koncepcja brytyjskiego banku cyfrowego z kontami premium, przelewami globalnymi, kartami, oszczędnościami, inwestycjami, pożyczkami, zgodnością i panelem klienta.",
+    openAccount:"Otwórz Konto", exploreFeatures:"Zobacz funkcje", viewDashboard:"Zobacz Panel", trust1:"✓ Bezpieczeństwo bankowe", trust2:"✓ Płatności globalne", trust3:"✓ Karty premium", totalBalance:"Łączne saldo",
+    ecosystemTitle:"Kompletny Ekosystem Bankowy", ecosystemSub:"Platforma finansowa premium ze wszystkim, czego klienci oczekują od nowoczesnego banku fintech.",
+    personalBanking:"Bankowość osobista", personalBankingText:"Nowoczesne konta, skarbce oszczędnościowe, analityka i natychmiastowe płatności.",
+    businessBanking:"Bankowość biznesowa", businessBankingText:"Karty, faktury, konta zespołowe, linki płatnicze i przelewy międzynarodowe.",
+    wealthCrypto:"Inwestycje i Crypto", wealthCryptoText:"Akcje, ETF-y, kryptowaluty, oszczędności, inwestycje cykliczne i analiza portfela.",
+    securityCenter:"Centrum bezpieczeństwa", securityCenterText:"2FA, logowanie biometryczne, alerty fraudowe, kontrola urządzeń i blokada karty.",
+    premiumSupport:"Wsparcie premium", smartFinance:"Inteligentne finanse", businessTools:"Narzędzia biznesowe",
+    clientLoginTitle:"Logowanie klienta", clientLoginSub:"Zaloguj się do konta CYF 24 albo utwórz nowe konto.", createAccountBtn:"Utwórz nowe konto", clientAccount:"Dostęp klienta", clientNote:"Bezpieczny dostęp dla klientów CYF 24.", loginSecurely:"Zaloguj bezpiecznie", loginSuccess:"Sukces. Otwieranie panelu klienta...", loginError:"Nieprawidłowy email lub hasło.",
+    dashboardTitle:"Panel klienta premium", dashboardSub:"Elegancki panel dla sald, kart, płatności, inwestycji, zgodności i wsparcia.",
+    overview:"Przegląd", accounts:"Konta", cards:"Karty", transfers:"Przelewy", investments:"Inwestycje", security:"Bezpieczeństwo", support:"Wsparcie",
+    totalWealth:"Łączny majątek", growth:"+8.6% wzrost portfela w tym kwartale", quickActions:"Szybkie akcje", send:"Wyślij", exchange:"Wymień", freeze:"Zablokuj",
+    registerTitle:"Zarejestruj konto CYF 24", registerSub:"Czysty proces onboardingu z weryfikacją tożsamości i wyborem typu konta.", startKyc:"Utwórz konto i rozpocznij KYC",
+    paymentsTitle:"Płatności globalne i wymiana walut", paymentsSub:"Portfele wielowalutowe, szybkie przelewy i międzynarodowa infrastruktura płatnicza.",
+    cardsTitle:"Karty i portfel cyfrowy", cardsSub:"Karty wirtualne, metalowe premium, kontrola subskrypcji i natychmiastowa blokada.",
+    mobileTitle:"Bankowość mobile-first", mobileSub:"Nowoczesny interfejs aplikacji do codziennej bankowości, kart, inwestycji, pożyczek i wsparcia.",
+    securityTitle:"Admin, zgodność i bezpieczeństwo", securitySub:"Zbudowane pod operacje banku cyfrowego: KYC, AML, monitoring fraudów, GDPR i workflow admina.",
+    reviewsTitle:"Zaufany przez klientów bankowości cyfrowej", reviewsSub:"Premium doświadczenie marki wspierane czystym designem i zaufaniem klientów.",
+    privateBadge:"Prywatna strefa klienta", welcome:"Witaj ponownie, Michael Carter", logout:"Wyloguj", freezeCard:"Zablokuj kartę", sendMoney:"Wyślij pieniądze", exchangeMoney:"Wymiana", supportTicket:"Wsparcie"
+  }
+};
+
+function money(v){return "£"+Number(v).toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2});}
+function updateUI(){
+  const total = state.total;
+  const gbp = "£"+Math.round(state.gbp).toLocaleString();
+  const eur = "€"+Math.round(state.eur).toLocaleString();
+  ["phoneBalance","publicTotal"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=money(total)});
+  ["phoneGbp","publicGbp"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=gbp});
+  ["phoneEur","publicEur"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=eur});
+  const pcs=document.getElementById("phoneCardStatus"); if(pcs) pcs.textContent = state.cardFrozen ? "Frozen" : "Active";
+  const btn=document.getElementById("publicCardBtn"); if(btn) btn.textContent = state.cardFrozen ? "Unfreeze Card" : "Freeze Card";
+  renderTx("publicTxBody");
+}
+function renderTx(id){
+  const body=document.getElementById(id); if(!body) return;
+  body.innerHTML = state.tx.map(tx=>`<tr><td>${tx[0]}</td><td>${tx[1]}</td><td>${tx[2]}</td><td>${tx[3]}</td></tr>`).join("");
+}
+function addTx(desc,type,amount){
+  state.tx.unshift(["Today",desc,type,amount]);
+  state.activity.unshift(desc+" • "+amount);
+  updateUI();
+}
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.style.display="block";
+  setTimeout(()=>t.style.display="none",2800);
+}
+function openModal(type){
+  const c=document.getElementById("modalContent");
+  const templates = {
+    transferModal: `<h3>Send Money</h3><p>Create and review a new outgoing transfer.</p><div class="row"><input id="trName" placeholder="Recipient name" value="Anna Kowalska"><input id="trIban" placeholder="IBAN" value="GB29 CYF2 4000 0000 1234 56"></div><div class="row"><input id="trAmount" type="number" placeholder="Amount GBP" value="250"><select id="trType"><option>UK Faster Payment</option><option>SEPA</option><option>SWIFT</option></select></div><textarea id="trRef" placeholder="Reference">Invoice payment</textarea><div class="modal-actions"><button onclick="confirmTransfer()">Confirm Transfer</button><button class="outline" onclick="closeModal()">Cancel</button></div>`,
+    exchangeModal: `<h3>Currency Exchange</h3><p>CYF 24 FX conversion at 1 GBP = 1.17 EUR.</p><div class="row"><input id="fxAmount" type="number" value="100"><select id="fxPair"><option>GBP to EUR</option><option>EUR to GBP</option></select></div><div class="modal-actions"><button onclick="confirmExchange()">Exchange Now</button><button class="outline" onclick="closeModal()">Cancel</button></div>`,
+    cardModal: `<h3>Card Management</h3><p>CYF 24 VISA Ultra Metal • **** 2488</p><p><span id="modalCardStatus" class="card-status ${state.cardFrozen?'frozen':''}">${state.cardFrozen?'Frozen':'Active'}</span></p><div class="grid two" style="margin:18px 0"><button onclick="toggleCard(true)">${state.cardFrozen?'Unfreeze Card':'Freeze Card'}</button><button onclick="createVirtualCard()">Create Virtual Card</button><button onclick="showToast('PIN viewed in secure secure mode.')">Show PIN</button><button onclick="openModal('limitsModal')">Limits</button></div><button class="outline" onclick="closeModal()">Close</button>`,
+    limitsModal: `<h3>Card Limits</h3><div class="row"><input value="5000" id="dailyLimit"><input value="1000" id="atmLimit"></div><div class="modal-actions"><button onclick="showToast('Card limits updated in client.');closeModal()">Save limits</button><button class="outline" onclick="closeModal()">Cancel</button></div>`,
+    investmentModal: `<h3>Investments</h3><p>Portfolio value: <strong>£${state.investments.toLocaleString()}</strong></p><div class="grid two" style="margin:18px 0"><div class="client-card"><strong>Global ETF</strong><p>+12.4%</p></div><div class="client-card"><strong>Bitcoin</strong><p>+4.8%</p></div></div><div class="row"><input id="invAmount" type="number" value="100"><select id="invAsset"><option>Global ETF</option><option>Bitcoin</option><option>Apple Stock</option></select></div><div class="modal-actions"><button onclick="buyInvestment()">Buy CYF 24 Asset</button><button class="outline" onclick="closeModal()">Close</button></div>`,
+    supportModal: `<h3>24/7 Priority Support</h3><p>Open a client support ticket.</p><input id="supSubject" placeholder="Subject" value="Help with transfer"><textarea id="supMsg" placeholder="Message">I need assistance with an international transfer.</textarea><div class="modal-actions"><button onclick="createTicket()">Create Ticket</button><button onclick="showToast('Live chat opened .')">Open Live Chat</button><button class="outline" onclick="closeModal()">Close</button></div>`,
+    securityModal: `<h3>Security Center</h3><div class="grid two" style="margin:18px 0"><div class="client-card"><strong>2FA</strong><p><span class="status-pill">Enabled</span></p></div><div class="client-card"><strong>Device Trust</strong><p><span class="status-pill">This device trusted</span></p></div><div class="client-card"><strong>Fraud Monitor</strong><p><span class="status-pill">Active</span></p></div><div class="client-card"><strong>Card Status</strong><p><span class="${state.cardFrozen?'danger-pill':'status-pill'}">${state.cardFrozen?'Frozen':'Active'}</span></p></div></div><div class="modal-actions"><button onclick="showToast('Security scan completed. No risks found.')">Run Security Scan</button><button onclick="toggleCard(true)">${state.cardFrozen?'Unfreeze Card':'Freeze Card'}</button><button class="outline" onclick="closeModal()">Close</button></div>`,
+    accountDetails: `<h3>Accounts</h3><div class="grid two" style="margin:18px 0"><div class="client-card"><strong>GB/GBP Account</strong><p>Sort Code: 04-24-24</p><p>Balance: ${money(state.gbp)}</p></div><div class="client-card"><strong>EUR Account</strong><p>IBAN: GB29CYF240000000123456</p><p>Balance: €${state.eur.toLocaleString()}</p></div></div><div class="modal-actions"><button onclick="openModal('transferModal')">Send Money</button><button onclick="openModal('exchangeModal')">Exchange</button><button class="outline" onclick="closeModal()">Close</button></div>`,
+    businessModal: `<h3>Business Banking</h3><p>Invoices, team cards, payment links, bulk payments, and business analytics.</p><div class="modal-actions"><button onclick="showToast('Invoice created .')">Create Invoice</button><button onclick="showToast('Payment link generated .')">Payment Link</button><button onclick="openModal('transferModal')">Bulk Payment</button></div>`,
+    walletModal: `<h3>Digital Wallet</h3><p>Apple Pay / Google Pay wallet setup client.</p><button onclick="showToast('Card added to wallet .');closeModal()">Add CYF 24 Card to Wallet</button>`,
+    savingsModal: `<h3>Savings Vaults</h3><p>Current goal: £${state.savingsGoal.toLocaleString()} / £5,000</p><input id="saveAmount" type="number" value="50"><div class="modal-actions"><button onclick="addSavings()">Add to Savings</button><button class="outline" onclick="closeModal()">Close</button></div>`,
+    smartFinanceModal: `<h3>Smart Finance</h3><p>Spending analytics, budgets, recurring payments, and automated savings.</p><button onclick="showToast('Monthly budget created .')">Create Budget</button>`,
+    featuresDemo: `<h3>CYF 24 Features</h3><div class="grid two" style="margin:18px 0"><button onclick="openModal('transferModal')">Transfers</button><button onclick="openModal('exchangeModal')">FX Exchange</button><button onclick="openModal('cardModal')">Cards</button><button onclick="openModal('investmentModal')">Investments</button><button onclick="openModal('securityModal')">Security</button><button onclick="openModal('supportModal')">Support</button></div>`,
+    kycModal: `<h3>KYC Verification</h3><p>Status: <span class="status-pill">Verified</span></p><button onclick="showToast('KYC file opened .')">View KYC File</button>`,
+    amlModal: `<h3>AML Monitoring</h3><p>No suspicious activity detected.</p><button onclick="showToast('AML report generated .')">Generate Report</button>`,
+    fraudModal: `<h3>Fraud Alerts</h3><p>No active fraud alerts.</p><button onclick="showToast('Fraud engine scan completed.')">Run Check</button>`,
+    gdprModal: `<h3>GDPR Data Controls</h3><p>Export or delete data request simulation.</p><button onclick="showToast('Data export requested .')">Request Data Export</button>`,
+    auditModal: `<h3>Audit Logs</h3><div class="activity">${state.activity.map(a=>`<div>${a}</div>`).join("")}</div>`,
+    adminModal: `<h3>Admin Access</h3><p>Role-based access control client.</p><button onclick="showToast('Admin permission saved .')">Save Admin Role</button>`,
+    reviewModal: `<h3>Client Reviews</h3><p>Verified testimonials and customer satisfaction analytics.</p><button onclick="showToast('Review details opened.')">Open Review Details</button>`,
+    faqAccount: `<h3>Open Account</h3><p>Use the registration form and complete identity verification. In this client, registration shows a visual success message only.</p>`,
+    faqTransfers: `<h3>International Transfers</h3><p>CYF 24 client supports SWIFT, SEPA, IBAN, and Faster Payments screens.</p>`,
+    companyRecordModal: `<h3>Company Information</h3><p><strong>CYF SOLUTION LTD</strong></p><p><strong>Company number:</strong> 15936230</p><p><strong>Companies House record:</strong> <a href="https://find-and-update.company-information.service.gov.uk/company/15936230" target="_blank" rel="noopener">Open official Companies House page</a></p><p><strong>Important:</strong> This public company record is not a banking licence or financial services authorisation.</p><button onclick="closeModal()">Close</button>`,
+    regulatoryNoticeModal: `<h3>Regulatory Notice</h3><p>This website client can show company registration information, but it should not claim that CYF 24 is a licensed bank unless there is valid FCA/PRA authorisation or another applicable banking licence.</p><p>Use wording such as <strong>“Company information”</strong> or <strong>“Companies House registered record”</strong> instead of <strong>“licensed bank”</strong>.</p><button onclick="closeModal()">Close</button>`
+  };
+  c.innerHTML = templates[type] || `<h3>CYF 24</h3><p>Feature panel.</p><button onclick="closeModal()">Close</button>`;
+  document.getElementById("modalBackdrop").style.display="flex";
+}
+function closeModal(){document.getElementById("modalBackdrop").style.display="none";}
+function backdropClose(e){if(e.target.id==="modalBackdrop") closeModal();}
+function confirmTransfer(){
+  const amount=Number(document.getElementById("trAmount").value||0);
+  const name=document.getElementById("trName").value||"Recipient";
+  if(amount<=0||amount>state.gbp){showToast("Invalid client amount.");return;}
+  state.gbp-=amount; state.total-=amount;
+  addTx("Transfer to "+name,"Transfer","-£"+amount.toFixed(2));
+  closeModal(); showToast("CYF 24 transfer completed successfully.");
+  if(!document.getElementById("privateDashboard").classList.contains("hidden")) showPrivatePage("overview");
+}
+function confirmExchange(){
+  const amount=Number(document.getElementById("fxAmount").value||0);
+  const pair=document.getElementById("fxPair").value;
+  if(amount<=0){showToast("Invalid client amount.");return;}
+  if(pair==="GBP to EUR"){
+    if(amount>state.gbp){showToast("Insufficient client GBP balance.");return;}
+    state.gbp-=amount; state.eur+=amount*1.17;
+    addTx("GBP to EUR exchange","FX","-£"+amount.toFixed(2));
+  } else {
+    if(amount>state.eur){showToast("Insufficient client EUR balance.");return;}
+    state.eur-=amount; state.gbp+=amount/1.17;
+    addTx("EUR to GBP exchange","FX","-€"+amount.toFixed(2));
+  }
+  closeModal(); showToast("Currency exchanged .");
+  if(!document.getElementById("privateDashboard").classList.contains("hidden")) showPrivatePage("overview");
+}
+function toggleCard(keepOpen=false){
+  state.cardFrozen=!state.cardFrozen;
+  updateUI();
+  showToast(state.cardFrozen ? "Card frozen ." : "Card unfrozen .");
+  if(keepOpen) openModal("cardModal");
+  if(!document.getElementById("privateDashboard").classList.contains("hidden")) showPrivatePage("cards");
+}
+function createVirtualCard(){
+  state.virtualCards++;
+  addTx("Virtual card created","Card","Active");
+  closeModal(); showToast("Virtual card created .");
+}
+function buyInvestment(){
+  const amount=Number(document.getElementById("invAmount").value||0);
+  const asset=document.getElementById("invAsset").value;
+  if(amount<=0||amount>state.gbp){showToast("Invalid client investment amount.");return;}
+  state.gbp-=amount; state.investments+=amount; state.total+=amount*0.02;
+  addTx(asset+" purchase","Investment","-£"+amount.toFixed(2));
+  closeModal(); showToast("CYF 24 investment completed.");
+  if(!document.getElementById("privateDashboard").classList.contains("hidden")) showPrivatePage("investments");
+}
+function createTicket(){
+  const subject=document.getElementById("supSubject").value||"Support request";
+  state.activity.unshift("Support ticket: "+subject);
+  closeModal(); showToast("Support ticket created .");
+}
+function addSavings(){
+  const amount=Number(document.getElementById("saveAmount").value||0);
+  if(amount<=0||amount>state.gbp){showToast("Invalid client savings amount.");return;}
+  state.gbp-=amount; state.savingsGoal+=amount;
+  addTx("Savings vault deposit","Savings","-£"+amount.toFixed(2));
+  closeModal(); showToast("Savings updated .");
+}
+function submitRegistration(){
+  const email=document.getElementById("regEmail").value;
+  if(!email){showToast("Please enter an email in the client form.");return;}
+  showToast(tr("registrationReceived"));
+  openModal("kycModal");
+}
+function loginRouter(){
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value.trim();
+  const success=document.getElementById("loginSuccess");
+  const error=document.getElementById("loginError");
+
+  if(email==="admin@cyf24.com" && password==="admin1234"){
+    if(error) error.style.display="none";
+    if(success){ success.textContent=tr("adminAccess"); success.style.display="block"; }
+    setTimeout(()=>adminLogin(),350);
+    return;
+  }
+
+  if(email==="client@cyf24.com" && password==="demo1234"){
+    if(error) error.style.display="none";
+    if(success){ success.textContent=tr("clientSuccess"); success.style.display="block"; }
+    setTimeout(()=>{
+      document.getElementById("publicSite").classList.add("hidden");
+      document.getElementById("adminPanel").classList.add("hidden");
+      document.getElementById("privateDashboard").classList.remove("hidden");
+      showPrivatePage("overview");
+      window.scrollTo({top:0,behavior:"auto"});
+    },350);
+    return;
+  }
+
+  if(success) success.style.display="none";
+  if(error){ error.textContent=tr("wrongLogin"); error.style.display="block"; }
+}
+function logout(){
+  document.getElementById("privateDashboard").classList.add("hidden");
+  document.getElementById("publicSite").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function showPrivatePage(page){
+  document.querySelectorAll("#privateDashboard .side-item").forEach(x=>x.classList.remove("active"));
+  const labels={overview:0,accounts:1,cards:2,transfers:3,investments:4,security:5,support:6};
+  const items=document.querySelectorAll("#privateDashboard .side-item");
+  if(items[labels[page]]) items[labels[page]].classList.add("active");
+  const c=document.getElementById("privateContent");
+  const commonTable=`<div class="transactions"><table><thead><tr><th>${tr("date")}</th><th>${tr("description")}</th><th>${tr("type")}</th><th>${tr("amount")}</th></tr></thead><tbody id="privateTxBody">${state.tx.map(tx=>`<tr><td>${tx[0]}</td><td>${tx[1]}</td><td>${tx[2]}</td><td>${tx[3]}</td></tr>`).join("")}</tbody></table></div>`;
+  const pages={
+    overview:`<div class="dash-top"><div class="dash-card"><h3>${tr("totalWealth")}</h3><strong>${money(state.total)}</strong><p>${tr("growth")}</p></div><div class="panel"><h3>${tr("ultraCard")}</h3><p>Card **** 2488</p><p>${tr("status")}: <span class="card-status ${state.cardFrozen?'frozen':''}">${state.cardFrozen?tr("frozen"):tr("active")}</span></p><button onclick="toggleCard()"> ${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")} </button></div></div><div class="stat-grid"><div class="stat" onclick="showPrivatePage('accounts')"><strong>${money(state.gbp)}</strong><br>${tr("gbpAccount")}</div><div class="stat" onclick="openModal('exchangeModal')"><strong>€${Math.round(state.eur).toLocaleString()}</strong><br>${tr("eurAccount")}</div><div class="stat" onclick="showPrivatePage('investments')"><strong>${money(state.investments)}</strong><br>Stocks & ETFs</div></div><div class="grid three" style="margin:0"><div class="panel" onclick="openModal('transferModal')"><h3>${tr("sendMoney")}</h3><p>UK Faster Payments / SEPA / SWIFT</p></div><div class="panel" onclick="openModal('exchangeModal')"><h3>${tr("exchange")}</h3><p>GBP → EUR live FX</p></div><div class="panel" onclick="openModal('supportModal')"><h3>${tr("support")}</h3><p>${tr("prioritySupport")}</p></div></div>${commonTable}`,
+    accounts:`<div class="grid two" style="margin:0"><div class="dash-card"><h3>${tr("gbpAccount")}</h3><strong>${money(state.gbp)}</strong><p>${tr("sortCode")}: 04-24-24</p></div><div class="dash-card"><h3>${tr("eurAccount")}</h3><strong>€${Math.round(state.eur).toLocaleString()}</strong><p>IBAN: GB29 CYF2 4000 0000</p></div></div><div class="grid three" style="margin:0"><button onclick="openModal('transferModal')">${tr("sendMoney")}</button><button onclick="openModal('exchangeModal')">${tr("exchange")}</button><button onclick="openModal('savingsModal')">${tr("savingsVault")}</button></div>${commonTable}`,
+    cards:`<div class="dash-top"><div class="dash-card"><h3>${tr("ultraCard")}</h3><strong>**** 2488</strong><p>${tr("status")}: <span class="card-status ${state.cardFrozen?'frozen':''}">${state.cardFrozen?tr("frozen"):tr("active")}</span></p></div><div class="panel"><h3>${tr("cardActions")}</h3><button onclick="toggleCard()">${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")}</button><button style="margin-top:10px" onclick="createVirtualCard()">${tr("createVirtualCard")}</button><button style="margin-top:10px" onclick="openModal('walletModal')">${tr("addToWallet")}</button></div></div><div class="grid three" style="margin:0"><div class="panel">Virtual cards: ${state.virtualCards}</div><div class="panel">Daily limit: £5,000</div><div class="panel">Subscriptions protected</div></div>`,
+    transfers:`<div class="panel"><h3>${tr("newTransfer")}</h3><div class="grid three" style="margin:0"><button onclick="openModal('transferModal')">${tr("bankTransfer")}</button><button onclick="openModal('exchangeModal')">${tr("currencyExchange")}</button><button onclick="showToast('${tr("transactionAdded")}')">${tr("standingOrder")}</button></div></div>${commonTable}`,
+    investments:`<div class="dash-top"><div class="dash-card"><h3>${tr("portfolioValue")}</h3><strong>${money(state.investments)}</strong><p>ETF • Crypto • Stocks</p></div><div class="panel"><h3>${tr("investments")}</h3><button onclick="openModal('investmentModal')">${tr("buyAsset")}</button><button style="margin-top:10px" onclick="showToast('${tr("generateReport")}')">${tr("generateReport")}</button></div></div><div class="grid three" style="margin:0"><div class="panel">Global ETF +12.4%</div><div class="panel">Bitcoin +4.8%</div><div class="panel">Apple Stock +2.1%</div></div>`,
+    security:`<div class="grid three" style="margin:0"><div class="panel">2FA <br><span class="status-pill">${tr("enabled")}</span></div><div class="panel">${tr("deviceTrust")} <br><span class="status-pill">${tr("trusted")}</span></div><div class="panel">${tr("fraudEngine")} <br><span class="status-pill">${tr("active")}</span></div></div><div class="grid three" style="margin:0"><button onclick="openModal('securityModal')">${tr("securityCenter")}</button><button onclick="toggleCard()">${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")}</button><button onclick="showToast('${tr("changePassword")}')">${tr("changePassword")}</button></div>`,
+    support:`<div class="grid two" style="margin:0"><div class="panel"><h3>${tr("prioritySupport")}</h3><p>Open tickets, live chat, fraud hotline.</p><button onclick="openModal('supportModal')">${tr("support")}</button></div><div class="panel"><h3>${tr("activity")}</h3><div class="activity">${state.activity.map(a=>`<div>${a}</div>`).join("")}</div></div></div>`
+  };
+  c.innerHTML=pages[page]||pages.overview;
+}
+function setPublicDash(page){showToast("Public dashboard preview selected: "+page);}
+function setLang(lang){
+  document.documentElement.lang=lang;
+  document.getElementById("enBtn").classList.toggle("active",lang==="en");
+  document.getElementById("plBtn").classList.toggle("active",lang==="pl");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.getAttribute("data-i18n");if(translations[lang][key]) el.textContent=translations[lang][key];});
+  localStorage.setItem("cyf24_lang",lang);
+}
+
+let adminState = {
+  clients: [
+    {id:"CYF-10024", name:"Michael Carter", email:"client@cyf24.com", status:"Pending Review", kyc:"Documents received", gbp:12840, eur:6420, risk:"Low"},
+    {id:"CYF-10025", name:"Anna Kowalska", email:"anna@example.com", status:"Verified", kyc:"Approved", gbp:8200, eur:14000, risk:"Low"},
+    {id:"CYF-10026", name:"Daniel Reed", email:"daniel@example.com", status:"Attention", kyc:"Address proof required", gbp:19500, eur:2200, risk:"Medium"}
+  ],
+  notifications: [],
+  audit: ["Admin panel opened", "System ready"]
+};
+
+function adminLogin(){
+  document.getElementById("publicSite").classList.add("hidden");
+  document.getElementById("privateDashboard").classList.add("hidden");
+  document.getElementById("adminPanel").classList.remove("hidden");
+  showAdminPage("verification");
+  window.scrollTo({top:0,behavior:"auto"});
+  showToast(tr("adminPanelOpened"));
+}
+function logoutAdmin(){
+  document.getElementById("adminPanel").classList.add("hidden");
+  document.getElementById("publicSite").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function adminSetActive(page){
+  document.querySelectorAll("#adminPanel .side-item").forEach(x=>x.classList.remove("active"));
+  const map={verification:0,clients:1,accounts:2,transactions:3,notifications:4,risk:5,audit:6};
+  const items=document.querySelectorAll("#adminPanel .side-item");
+  if(items[map[page]]) items[map[page]].classList.add("active");
+}
+function showAdminPage(page){
+  adminSetActive(page);
+  const c=document.getElementById("adminContent");
+  const clientOptions = adminState.clients.map((cl,i)=>`<option value="${i}">${cl.id} • ${cl.name}</option>`).join("");
+  const clientCards = adminState.clients.map((cl,i)=>`
+    <div class="panel">
+      <h3>${cl.name}</h3>
+      <p><strong>ID:</strong> ${cl.id}</p>
+      <p><strong>Email:</strong> ${cl.email}</p>
+      <p><strong>Status:</strong> <span class="${cl.status==='Verified'?'status-pill':cl.status==='Attention'?'danger-pill':'card-status'}">${cl.status}</span></p>
+      <p><strong>KYC:</strong> ${cl.kyc}</p>
+      <p><strong>Risk:</strong> ${cl.risk}</p>
+      <button onclick="adminOpenClient(${i})">Open Client</button>
+    </div>`).join("");
+
+  const pages = {
+    verification: `<div class="dash-top"><div class="dash-card"><h3>Pending Verification</h3><strong>${adminState.clients.filter(c=>c.status!=='Verified').length}</strong><p>KYC / AML queue</p></div><div class="panel"><h3>Actions</h3><button onclick="adminVerifySelected()">Approve Selected Client</button><button style="margin-top:10px" onclick="adminRequestDocs()">Request Documents</button></div></div><div class="grid three" style="margin:0">${clientCards}</div>`,
+    clients: `<div class="panel"><h3>Edit Client Data</h3><div class="grid two" style="margin:0"><select id="adminClientSelect" onchange="adminLoadClientForm()">${clientOptions}</select><button onclick="adminLoadClientForm()">Load Client</button></div><div id="adminClientForm" style="margin-top:18px"></div></div>`,
+    accounts: `<div class="panel"><h3>Change Client Account Balances</h3><select id="balanceClient">${clientOptions}</select><div class="grid two" style="margin:18px 0"><input id="newGbp" placeholder="GB/GBP balance"><input id="newEur" placeholder="EUR balance"></div><button onclick="adminUpdateBalances()">Save Account Balances</button></div><div class="grid three" style="margin:24px 0 0">${adminState.clients.map(cl=>`<div class="panel"><h3>${cl.name}</h3><p>GB/GBP: £${cl.gbp.toLocaleString()}</p><p>EUR: €${cl.eur.toLocaleString()}</p></div>`).join("")}</div>`,
+    transactions: `<div class="panel"><h3>Add Bank Transaction</h3><div class="grid two" style="margin:0"><select id="txClient">${clientOptions}</select><select id="txType"><option>Incoming Transfer</option><option>Outgoing Transfer</option><option>Card Payment</option><option>Adjustment</option><option>Fee</option></select><input id="txDesc" placeholder="Description" value="Manual bank transaction"><input id="txAmount" placeholder="Amount e.g. +500 or -125" value="+500"></div><button onclick="adminAddTransaction()">Add Transaction</button></div><div class="transactions" style="margin-top:24px"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody>${state.tx.map(tx=>`<tr><td>${tx[0]}</td><td>${tx[1]}</td><td>${tx[2]}</td><td>${tx[3]}</td></tr>`).join("")}</tbody></table></div>`,
+    notifications: `<div class="panel"><h3>Send Client Notification</h3><div class="grid two" style="margin:0"><select id="noteClient">${clientOptions}</select><select id="noteType"><option>Information</option><option>Warning</option><option>Attention Required</option><option>Security Alert</option><option>Account Update</option></select></div><input id="noteTitle" placeholder="Title" value="Account notification" style="margin-top:14px"><textarea id="noteMsg" placeholder="Message" style="margin-top:14px">Please review your account information.</textarea><button style="margin-top:14px" onclick="adminSendNotification()">Send Notification</button></div><div class="grid two" style="margin:24px 0 0">${adminState.notifications.map(n=>`<div class="panel"><h3>${n.type}</h3><p><strong>${n.title}</strong></p><p>${n.msg}</p><small>${n.client}</small></div>`).join("") || '<div class="panel">No notifications sent yet.</div>'}</div>`,
+    risk: `<div class="grid three" style="margin:0">${adminState.clients.map((cl,i)=>`<div class="panel"><h3>${cl.name}</h3><p>Risk level: <strong>${cl.risk}</strong></p><select id="risk${i}"><option>Low</option><option>Medium</option><option>High</option></select><button style="margin-top:12px" onclick="adminUpdateRisk(${i})">Update Risk</button></div>`).join("")}</div>`,
+    audit: `<div class="panel"><h3>Audit Log</h3><div class="activity">${adminState.audit.map(a=>`<div>${a}</div>`).join("")}</div></div>`
+  };
+  c.innerHTML = pages[page] || pages.verification;
+  if(page==="clients") adminLoadClientForm();
+}
+function adminOpenClient(i){
+  showAdminPage("clients");
+  setTimeout(()=>{document.getElementById("adminClientSelect").value=i;adminLoadClientForm();},0);
+}
+function adminLoadClientForm(){
+  const i=Number(document.getElementById("adminClientSelect")?.value||0);
+  const cl=adminState.clients[i];
+  const form=document.getElementById("adminClientForm");
+  if(!form) return;
+  form.innerHTML = `<div class="grid two" style="margin:0">
+    <input id="editName" value="${cl.name}" placeholder="Full name">
+    <input id="editEmail" value="${cl.email}" placeholder="Email">
+    <select id="editStatus"><option>Pending Review</option><option>Verified</option><option>Attention</option><option>Rejected</option></select>
+    <input id="editKyc" value="${cl.kyc}" placeholder="KYC note">
+    <input id="editGbp" value="${cl.gbp}" placeholder="GB/GBP balance">
+    <input id="editEur" value="${cl.eur}" placeholder="EUR balance">
+  </div><button style="margin-top:14px" onclick="adminSaveClient(${i})">Save Client Data</button>`;
+  document.getElementById("editStatus").value=cl.status;
+}
+function adminSaveClient(i){
+  const cl=adminState.clients[i];
+  cl.name=document.getElementById("editName").value;
+  cl.email=document.getElementById("editEmail").value;
+  cl.status=document.getElementById("editStatus").value;
+  cl.kyc=document.getElementById("editKyc").value;
+  cl.gbp=Number(document.getElementById("editGbp").value||0);
+  cl.eur=Number(document.getElementById("editEur").value||0);
+  adminState.audit.unshift(`Client updated: ${cl.id} • ${cl.name}`);
+  showToast(tr("clientSaved"));
+  showAdminPage("clients");
+}
+function adminVerifySelected(){
+  adminState.clients[0].status="Verified";
+  adminState.clients[0].kyc="Approved";
+  adminState.audit.unshift("KYC approved for "+adminState.clients[0].id);
+  showToast(tr("verificationApproved"));
+  showAdminPage("verification");
+}
+function adminRequestDocs(){
+  adminState.clients[0].status="Attention";
+  adminState.clients[0].kyc="Additional documents requested";
+  adminState.audit.unshift("Documents requested for "+adminState.clients[0].id);
+  showToast(tr("documentRequestSent"));
+  showAdminPage("verification");
+}
+function adminUpdateBalances(){
+  const i=Number(document.getElementById("balanceClient").value);
+  const cl=adminState.clients[i];
+  const gbp=document.getElementById("newGbp").value;
+  const eur=document.getElementById("newEur").value;
+  if(gbp) cl.gbp=Number(gbp);
+  if(eur) cl.eur=Number(eur);
+  if(i===0){state.gbp=cl.gbp;state.eur=cl.eur;updateUI();}
+  adminState.audit.unshift(`Balances updated for ${cl.id}`);
+  showToast(tr("balancesUpdated"));
+  showAdminPage("accounts");
+}
+function adminAddTransaction(){
+  const i=Number(document.getElementById("txClient").value);
+  const cl=adminState.clients[i];
+  const desc=document.getElementById("txDesc").value||"Bank transaction";
+  const type=document.getElementById("txType").value;
+  const amount=document.getElementById("txAmount").value||"+0";
+  if(i===0){addTx(desc,type,amount);}
+  adminState.audit.unshift(`Transaction added for ${cl.id}: ${desc} ${amount}`);
+  showToast(tr("transactionAdded"));
+  showAdminPage("transactions");
+}
+function adminSendNotification(){
+  const i=Number(document.getElementById("noteClient").value);
+  const cl=adminState.clients[i];
+  const n={client:cl.name,type:document.getElementById("noteType").value,title:document.getElementById("noteTitle").value,msg:document.getElementById("noteMsg").value};
+  adminState.notifications.unshift(n);
+  adminState.audit.unshift(`Notification sent to ${cl.id}: ${n.type}`);
+  showToast(tr("notificationSent"));
+  showAdminPage("notifications");
+}
+function adminUpdateRisk(i){
+  adminState.clients[i].risk=document.getElementById("risk"+i).value;
+  adminState.audit.unshift(`Risk updated for ${adminState.clients[i].id}: ${adminState.clients[i].risk}`);
+  showToast(tr("riskUpdated"));
+  showAdminPage("risk");
+}
+
+
+
+/* Full language patch */
+let currentLang = localStorage.getItem("cyf24_lang") || "en";
+
+const fullT = {
+  en: {
+    adminPanelOpened:"Admin panel opened.",
+    wrongLogin:"Wrong email or password.",
+    adminAccess:"Admin access granted.",
+    clientSuccess:"Success. Opening client dashboard...",
+    useCredentials:"Secure access to your online banking.", homeBtn:"Home", startApplication:"Start Account Application",
+    openAccount:"Open Account",
+    exploreFeatures:"Explore Features",
+    viewDashboard:"View Dashboard",
+    createAccount:"Create New Account",
+    loginSecurely:"Login Securely",
+    clientLogin:"Client Login",
+    clientLoginSub:"Sign in to access your private client dashboard.",
+    adminCenter:"CYF 24 Administration Panel",
+    adminSub:"Client verification, account data, transactions, notifications, and compliance workflow.",
+    exitAdmin:"Exit Admin",
+    verification:"Verification",
+    clientData:"Client Data",
+    accounts:"Accounts",
+    cards:"Cards",
+    transfers:"Transfers",
+    investments:"Investments",
+    security:"Security",
+    support:"Support",
+    accountData:"Account Data",
+    transactions:"Transactions",
+    notifications:"Notifications",
+    riskAml:"Risk / AML",
+    auditLog:"Audit Log",
+    pendingVerification:"Pending Verification",
+    kycQueue:"KYC / AML queue",
+    actions:"Actions",
+    approve:"Approve Selected Client",
+    requestDocuments:"Request Documents",
+    open:"Open Client",
+    editClientData:"Edit Client Data",
+    load:"Load Client",
+    fullName:"Full name",
+    email:"Email",
+    kycNote:"KYC note",
+    saveClientData:"Save Client Data",
+    changeBalances:"Change Client Account Balances",
+    gbpBalance:"GB/GBP balance",
+    eurBalance:"EUR balance",
+    saveBalances:"Save Account Balances",
+    addTransaction:"Add Bank Transaction",
+    incomingTransfer:"Incoming Transfer",
+    outgoingTransfer:"Outgoing Transfer",
+    cardPayment:"Card Payment",
+    adjustment:"Adjustment",
+    fee:"Fee",
+    description:"Description",
+    amount:"Amount",
+    addTransactionBtn:"Add Transaction",
+    sendNotification:"Send Client Notification",
+    information:"Information",
+    warning:"Warning",
+    attention:"Attention Required",
+    securityAlert:"Security Alert",
+    accountUpdate:"Account Update",
+    title:"Title",
+    message:"Message",
+    sendNotificationBtn:"Send Notification",
+    noNotifications:"No notifications sent yet.",
+    riskLevel:"Risk level",
+    updateRisk:"Update Risk",
+    low:"Low",
+    medium:"Medium",
+    high:"High",
+    privateArea:"Private Client Area",
+    welcome:"Welcome back, Michael Carter",
+    logout:"Logout",
+    totalWealth:"Total Wealth",
+    growth:"+8.6% portfolio growth this quarter",
+    ultraCard:"CYF 24 VISA Ultra Metal",
+    status:"Status",
+    frozen:"Frozen",
+    active:"Active",
+    freezeCard:"Freeze Card",
+    unfreezeCard:"Unfreeze Card",
+    sendMoney:"Send Money",
+    exchange:"Exchange",
+    prioritySupport:"Priority private banking chat",
+    bankTransfer:"Bank Transfer",
+    currencyExchange:"Currency Exchange",
+    standingOrder:"Standing Order",
+    newTransfer:"New Transfer",
+    cardActions:"Card Actions",
+    createVirtualCard:"Create Virtual Card",
+    addToWallet:"Add to Wallet",
+    portfolioValue:"Portfolio Value",
+    buyAsset:"Buy Asset",
+    generateReport:"Generate Report",
+    deviceTrust:"Device Trust",
+    fraudEngine:"Fraud Engine",
+    trusted:"Trusted",
+    enabled:"Enabled",
+    changePassword:"Change Password",
+    activity:"Activity",
+    gbpAccount:"GB/GBP Account",
+    eurAccount:"EUR Account",
+    date:"Date",
+    type:"Type",
+    transferTo:"Transfer to",
+    transferModalTitle:"Send Money",
+    transferModalText:"Create and review a new outgoing transfer.",
+    recipientName:"Recipient name",
+    iban:"IBAN",
+    reference:"Reference",
+    confirmTransfer:"Confirm Transfer",
+    cancel:"Cancel",
+    exchangeModalTitle:"Currency Exchange",
+    exchangeModalText:"FX conversion at 1 GBP = 1.17 EUR.",
+    exchangeNow:"Exchange Now",
+    cardManagement:"Card Management",
+    showPin:"Show PIN",
+    limits:"Limits",
+    close:"Close",
+    investmentsTitle:"Investments",
+    buyDemoAsset:"Buy Asset",
+    supportTitle:"24/7 Priority Support",
+    supportText:"Open a support ticket.",
+    subject:"Subject",
+    liveChat:"Open Live Chat",
+    createTicket:"Create Ticket",
+    securityCenter:"Security Center",
+    runSecurityScan:"Run Security Scan",
+    accountDetails:"Accounts",
+    sortCode:"Sort code",
+    businessBanking:"Business Banking",
+    createInvoice:"Create Invoice",
+    paymentLink:"Payment Link",
+    bulkPayment:"Bulk Payment",
+    walletTitle:"Digital Wallet",
+    addWalletText:"Apple Pay / Google Pay wallet setup.",
+    savingsVault:"Savings Vaults",
+    addSavings:"Add to Savings",
+    smartFinance:"Smart Finance",
+    createBudget:"Create Budget",
+    cyfFeatures:"CYF 24 Features",
+    kycVerification:"KYC Verification",
+    verified:"Verified",
+    viewKyc:"View KYC File",
+    amlMonitoring:"AML Monitoring",
+    noSuspicious:"No suspicious activity detected.",
+    generateAml:"Generate Report",
+    fraudAlerts:"Fraud Alerts",
+    noFraud:"No active fraud alerts.",
+    gdprControls:"GDPR Data Controls",
+    dataExport:"Request Data Export",
+    adminAccessModal:"Admin Access",
+    saveAdminRole:"Save Admin Role",
+    companyInfo:"Company Information",
+    companyNotice:"This public company record is not a banking licence or financial services authorisation.",
+    regulatoryNotice:"Regulatory Notice",
+    regulatoryNoticeText:"This website can show company registration information, but it should not claim that CYF 24 is a licensed bank unless there is valid authorisation.",
+    registrationReceived:"Registration received. GB/GBP and EUR account onboarding started.",
+    transferCompleted:"Transfer completed successfully.",
+    exchangeCompleted:"Currency exchanged.",
+    cardFrozenMsg:"Card frozen.",
+    cardUnfrozenMsg:"Card unfrozen.",
+    virtualCardCreated:"Virtual card created.",
+    ticketCreated:"Support ticket created.",
+    balancesUpdated:"Account balances updated.",
+    clientSaved:"Client data saved.",
+    verificationApproved:"Client verification approved.",
+    documentRequestSent:"Document request sent.",
+    transactionAdded:"Transaction added.",
+    notificationSent:"Notification sent to client.",
+    riskUpdated:"Risk level updated."
+  },
+  pl: {
+    adminPanelOpened:"Panel administratora otwarty.",
+    wrongLogin:"Nieprawidłowy email lub hasło.",
+    adminAccess:"Dostęp administratora przyznany.",
+    clientSuccess:"Sukces. Otwieranie panelu klienta...",
+    useCredentials:"Użyj danych klienta lub administratora.", homeBtn:"Strona główna", startApplication:"Rozpocznij wniosek o konto",
+    openAccount:"Otwórz konto",
+    exploreFeatures:"Zobacz funkcje",
+    viewDashboard:"Zobacz panel",
+    createAccount:"Utwórz nowe konto",
+    loginSecurely:"Zaloguj bezpiecznie",
+    clientLogin:"Logowanie klienta",
+    clientLoginSub:"Zaloguj się, aby uzyskać dostęp do prywatnego panelu klienta.",
+    adminCenter:"Panel administracyjny CYF 24",
+    adminSub:"Weryfikacja klientów, dane kont, transakcje, powiadomienia i procesy zgodności.",
+    exitAdmin:"Wyjdź z panelu admina",
+    verification:"Weryfikacja",
+    clientData:"Dane klienta",
+    accounts:"Konta",
+    cards:"Karty",
+    transfers:"Przelewy",
+    investments:"Inwestycje",
+    security:"Bezpieczeństwo",
+    support:"Wsparcie",
+    accountData:"Dane kont",
+    transactions:"Transakcje",
+    notifications:"Powiadomienia",
+    riskAml:"Ryzyko / AML",
+    auditLog:"Dziennik audytu",
+    pendingVerification:"Oczekujące weryfikacje",
+    kycQueue:"Kolejka KYC / AML",
+    actions:"Akcje",
+    approve:"Zatwierdź wybranego klienta",
+    requestDocuments:"Poproś o dokumenty",
+    open:"Otwórz klienta",
+    editClientData:"Edytuj dane klienta",
+    load:"Wczytaj klienta",
+    fullName:"Imię i nazwisko",
+    email:"Email",
+    kycNote:"Notatka KYC",
+    saveClientData:"Zapisz dane klienta",
+    changeBalances:"Zmień salda kont klienta",
+    gbpBalance:"Saldo GB/GBP",
+    eurBalance:"Saldo EUR",
+    saveBalances:"Zapisz salda kont",
+    addTransaction:"Dodaj transakcję bankową",
+    incomingTransfer:"Przelew przychodzący",
+    outgoingTransfer:"Przelew wychodzący",
+    cardPayment:"Płatność kartą",
+    adjustment:"Korekta",
+    fee:"Opłata",
+    description:"Opis",
+    amount:"Kwota",
+    addTransactionBtn:"Dodaj transakcję",
+    sendNotification:"Wyślij powiadomienie klientowi",
+    information:"Informacja",
+    warning:"Ostrzeżenie",
+    attention:"Wymagana uwaga",
+    securityAlert:"Alert bezpieczeństwa",
+    accountUpdate:"Aktualizacja konta",
+    title:"Tytuł",
+    message:"Wiadomość",
+    sendNotificationBtn:"Wyślij powiadomienie",
+    noNotifications:"Brak wysłanych powiadomień.",
+    riskLevel:"Poziom ryzyka",
+    updateRisk:"Zaktualizuj ryzyko",
+    low:"Niskie",
+    medium:"Średnie",
+    high:"Wysokie",
+    privateArea:"Prywatna strefa klienta",
+    welcome:"Witaj ponownie, Michael Carter",
+    logout:"Wyloguj",
+    totalWealth:"Łączny majątek",
+    growth:"+8.6% wzrost portfela w tym kwartale",
+    ultraCard:"CYF 24 VISA Ultra Metal",
+    status:"Status",
+    frozen:"Zablokowana",
+    active:"Aktywna",
+    freezeCard:"Zablokuj kartę",
+    unfreezeCard:"Odblokuj kartę",
+    sendMoney:"Wyślij pieniądze",
+    exchange:"Wymiana",
+    prioritySupport:"Priorytetowy czat bankowy",
+    bankTransfer:"Przelew bankowy",
+    currencyExchange:"Wymiana walut",
+    standingOrder:"Zlecenie stałe",
+    newTransfer:"Nowy przelew",
+    cardActions:"Akcje karty",
+    createVirtualCard:"Utwórz kartę wirtualną",
+    addToWallet:"Dodaj do portfela",
+    portfolioValue:"Wartość portfela",
+    buyAsset:"Kup aktywo",
+    generateReport:"Wygeneruj raport",
+    deviceTrust:"Zaufane urządzenie",
+    fraudEngine:"Silnik fraudowy",
+    trusted:"Zaufane",
+    enabled:"Włączone",
+    changePassword:"Zmień hasło",
+    activity:"Aktywność",
+    gbpAccount:"Konto GB/GBP",
+    eurAccount:"Konto EUR",
+    date:"Data",
+    type:"Typ",
+    transferTo:"Przelew do",
+    transferModalTitle:"Wyślij pieniądze",
+    transferModalText:"Utwórz i sprawdź nowy przelew wychodzący.",
+    recipientName:"Nazwa odbiorcy",
+    iban:"IBAN",
+    reference:"Tytuł przelewu",
+    confirmTransfer:"Potwierdź przelew",
+    cancel:"Anuluj",
+    exchangeModalTitle:"Wymiana walut",
+    exchangeModalText:"Kurs FX 1 GBP = 1.17 EUR.",
+    exchangeNow:"Wymień teraz",
+    cardManagement:"Zarządzanie kartą",
+    showPin:"Pokaż PIN",
+    limits:"Limity",
+    close:"Zamknij",
+    investmentsTitle:"Inwestycje",
+    buyDemoAsset:"Kup aktywo",
+    supportTitle:"Wsparcie 24/7 Priority",
+    supportText:"Utwórz zgłoszenie do wsparcia.",
+    subject:"Temat",
+    liveChat:"Otwórz czat",
+    createTicket:"Utwórz zgłoszenie",
+    securityCenter:"Centrum bezpieczeństwa",
+    runSecurityScan:"Uruchom skan bezpieczeństwa",
+    accountDetails:"Konta",
+    sortCode:"Sort code",
+    businessBanking:"Bankowość biznesowa",
+    createInvoice:"Utwórz fakturę",
+    paymentLink:"Link płatniczy",
+    bulkPayment:"Płatność masowa",
+    walletTitle:"Portfel cyfrowy",
+    addWalletText:"Konfiguracja Apple Pay / Google Pay.",
+    savingsVault:"Skarbce oszczędnościowe",
+    addSavings:"Dodaj do oszczędności",
+    smartFinance:"Inteligentne finanse",
+    createBudget:"Utwórz budżet",
+    cyfFeatures:"Funkcje CYF 24",
+    kycVerification:"Weryfikacja KYC",
+    verified:"Zweryfikowany",
+    viewKyc:"Zobacz plik KYC",
+    amlMonitoring:"Monitoring AML",
+    noSuspicious:"Nie wykryto podejrzanej aktywności.",
+    generateAml:"Wygeneruj raport",
+    fraudAlerts:"Alerty fraudowe",
+    noFraud:"Brak aktywnych alertów fraudowych.",
+    gdprControls:"Kontrola danych GDPR",
+    dataExport:"Poproś o eksport danych",
+    adminAccessModal:"Dostęp administratora",
+    saveAdminRole:"Zapisz rolę admina",
+    companyInfo:"Informacje o firmie",
+    companyNotice:"Publiczny wpis firmy nie jest licencją bankową ani autoryzacją usług finansowych.",
+    regulatoryNotice:"Informacja regulacyjna",
+    regulatoryNoticeText:"Strona może pokazywać dane rejestracyjne firmy, ale nie powinna twierdzić, że CYF 24 jest licencjonowanym bankiem bez ważnej autoryzacji.",
+    registrationReceived:"Rejestracja przyjęta. Rozpoczęto onboarding kont GB/GBP i EUR.",
+    transferCompleted:"Przelew zakończony pomyślnie.",
+    exchangeCompleted:"Waluta wymieniona.",
+    cardFrozenMsg:"Karta zablokowana.",
+    cardUnfrozenMsg:"Karta odblokowana.",
+    virtualCardCreated:"Karta wirtualna utworzona.",
+    ticketCreated:"Zgłoszenie wsparcia utworzone.",
+    balancesUpdated:"Salda kont zaktualizowane.",
+    clientSaved:"Dane klienta zapisane.",
+    verificationApproved:"Weryfikacja klienta zatwierdzona.",
+    documentRequestSent:"Prośba o dokumenty wysłana.",
+    transactionAdded:"Transakcja dodana.",
+    notificationSent:"Powiadomienie wysłane do klienta.",
+    riskUpdated:"Poziom ryzyka zaktualizowany."
+  }
+};
+function tr(k){ return (fullT[currentLang] && fullT[currentLang][k]) || (fullT.en && fullT.en[k]) || k; }
+
+/* CYF 24 stability patch */
+function loginRouter(){
+  const email=(document.getElementById("email")?.value||"").trim();
+  const password=(document.getElementById("password")?.value||"").trim();
+  const success=document.getElementById("loginSuccess");
+  const error=document.getElementById("loginError");
+
+  if(email==="admin@cyf24.com" && password==="admin1234"){
+    if(error) error.style.display="none";
+    if(success){ success.textContent=tr("adminAccess"); success.style.display="block"; }
+    setTimeout(()=>adminLogin(),250);
+    return;
+  }
+
+  if(email==="client@cyf24.com" && password==="demo1234"){
+    if(error) error.style.display="none";
+    if(success){ success.textContent=tr("clientSuccess"); success.style.display="block"; }
+    setTimeout(()=>{
+      document.getElementById("publicSite")?.classList.add("hidden");
+      document.getElementById("adminPanel")?.classList.add("hidden");
+      document.getElementById("privateDashboard")?.classList.remove("hidden");
+      showPrivatePage("overview");
+      window.scrollTo({top:0,behavior:"auto"});
+    },250);
+    return;
+  }
+
+  if(success) success.style.display="none";
+  if(error){ error.textContent=tr("wrongLogin"); error.style.display="block"; }
+}
+
+function adminLogin(){
+  document.getElementById("publicSite")?.classList.add("hidden");
+  document.getElementById("privateDashboard")?.classList.add("hidden");
+  document.getElementById("adminPanel")?.classList.remove("hidden");
+  showAdminPage("verification");
+  window.scrollTo({top:0,behavior:"auto"});
+  showToast(tr("adminPanelOpened"));
+}
+
+function logoutAdmin(){
+  document.getElementById("adminPanel")?.classList.add("hidden");
+  document.getElementById("privateDashboard")?.classList.add("hidden");
+  document.getElementById("publicSite")?.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+function logout(){
+  document.getElementById("adminPanel")?.classList.add("hidden");
+  document.getElementById("privateDashboard")?.classList.add("hidden");
+  document.getElementById("publicSite")?.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+function safeButtonBindings(){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener("click", e=>{
+      const id=a.getAttribute("href").slice(1);
+      if(document.getElementById(id)){
+        e.preventDefault();
+        slowScrollToId(id);
+      }
+    });
+  });
+}
+safeButtonBindings();
+
+function showPrivatePage(page){
+  document.querySelectorAll("#privateDashboard .side-item").forEach(x=>x.classList.remove("active"));
+  const labels={overview:0,accounts:1,cards:2,transfers:3,investments:4,security:5,support:6};
+  const items=document.querySelectorAll("#privateDashboard .side-item");
+  if(items[labels[page]]) items[labels[page]].classList.add("active");
+  const c=document.getElementById("privateContent");
+  const commonTable=`<div class="transactions"><table><thead><tr><th>${tr("date")}</th><th>${tr("description")}</th><th>${tr("type")}</th><th>${tr("amount")}</th></tr></thead><tbody id="privateTxBody">${state.tx.map(tx=>`<tr><td>${tx[0]}</td><td>${tx[1]}</td><td>${tx[2]}</td><td>${tx[3]}</td></tr>`).join("")}</tbody></table></div>`;
+  const pages={
+    overview:`<div class="dash-top"><div class="dash-card"><h3>${tr("totalWealth")}</h3><strong>${money(state.total)}</strong><p>${tr("growth")}</p></div><div class="panel"><h3>${tr("ultraCard")}</h3><p>Card **** 2488</p><p>${tr("status")}: <span class="card-status ${state.cardFrozen?'frozen':''}">${state.cardFrozen?tr("frozen"):tr("active")}</span></p><button onclick="toggleCard()"> ${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")} </button></div></div><div class="stat-grid"><div class="stat" onclick="showPrivatePage('accounts')"><strong>${money(state.gbp)}</strong><br>${tr("gbpAccount")}</div><div class="stat" onclick="openModal('exchangeModal')"><strong>€${Math.round(state.eur).toLocaleString()}</strong><br>${tr("eurAccount")}</div><div class="stat" onclick="showPrivatePage('investments')"><strong>${money(state.investments)}</strong><br>Stocks & ETFs</div></div><div class="grid three" style="margin:0"><div class="panel" onclick="openModal('transferModal')"><h3>${tr("sendMoney")}</h3><p>UK Faster Payments / SEPA / SWIFT</p></div><div class="panel" onclick="openModal('exchangeModal')"><h3>${tr("exchange")}</h3><p>GBP → EUR live FX</p></div><div class="panel" onclick="openModal('supportModal')"><h3>${tr("support")}</h3><p>${tr("prioritySupport")}</p></div></div>${commonTable}`,
+    accounts:`<div class="grid two" style="margin:0"><div class="dash-card"><h3>${tr("gbpAccount")}</h3><strong>${money(state.gbp)}</strong><p>${tr("sortCode")}: 04-24-24</p></div><div class="dash-card"><h3>${tr("eurAccount")}</h3><strong>€${Math.round(state.eur).toLocaleString()}</strong><p>IBAN: GB29 CYF2 4000 0000</p></div></div><div class="grid three" style="margin:0"><button onclick="openModal('transferModal')">${tr("sendMoney")}</button><button onclick="openModal('exchangeModal')">${tr("exchange")}</button><button onclick="openModal('savingsModal')">${tr("savingsVault")}</button></div>${commonTable}`,
+    cards:`<div class="dash-top"><div class="dash-card"><h3>${tr("ultraCard")}</h3><strong>**** 2488</strong><p>${tr("status")}: <span class="card-status ${state.cardFrozen?'frozen':''}">${state.cardFrozen?tr("frozen"):tr("active")}</span></p></div><div class="panel"><h3>${tr("cardActions")}</h3><button onclick="toggleCard()">${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")}</button><button style="margin-top:10px" onclick="createVirtualCard()">${tr("createVirtualCard")}</button><button style="margin-top:10px" onclick="openModal('walletModal')">${tr("addToWallet")}</button></div></div><div class="grid three" style="margin:0"><div class="panel">Virtual cards: ${state.virtualCards}</div><div class="panel">Daily limit: £5,000</div><div class="panel">Subscriptions protected</div></div>`,
+    transfers:`<div class="panel"><h3>${tr("newTransfer")}</h3><div class="grid three" style="margin:0"><button onclick="openModal('transferModal')">${tr("bankTransfer")}</button><button onclick="openModal('exchangeModal')">${tr("currencyExchange")}</button><button onclick="showToast('${tr("transactionAdded")}')">${tr("standingOrder")}</button></div></div>${commonTable}`,
+    investments:`<div class="dash-top"><div class="dash-card"><h3>${tr("portfolioValue")}</h3><strong>${money(state.investments)}</strong><p>ETF • Crypto • Stocks</p></div><div class="panel"><h3>${tr("investments")}</h3><button onclick="openModal('investmentModal')">${tr("buyAsset")}</button><button style="margin-top:10px" onclick="showToast('${tr("generateReport")}')">${tr("generateReport")}</button></div></div><div class="grid three" style="margin:0"><div class="panel">Global ETF +12.4%</div><div class="panel">Bitcoin +4.8%</div><div class="panel">Apple Stock +2.1%</div></div>`,
+    security:`<div class="grid three" style="margin:0"><div class="panel">2FA <br><span class="status-pill">${tr("enabled")}</span></div><div class="panel">${tr("deviceTrust")} <br><span class="status-pill">${tr("trusted")}</span></div><div class="panel">${tr("fraudEngine")} <br><span class="status-pill">${tr("active")}</span></div></div><div class="grid three" style="margin:0"><button onclick="openModal('securityModal')">${tr("securityCenter")}</button><button onclick="toggleCard()">${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")}</button><button onclick="showToast('${tr("changePassword")}')">${tr("changePassword")}</button></div>`,
+    support:`<div class="grid two" style="margin:0"><div class="panel"><h3>${tr("prioritySupport")}</h3><p>Open tickets, live chat, fraud hotline.</p><button onclick="openModal('supportModal')">${tr("support")}</button></div><div class="panel"><h3>${tr("activity")}</h3><div class="activity">${state.activity.map(a=>`<div>${a}</div>`).join("")}</div></div></div>`
+  };
+  c.innerHTML=pages[page]||pages.overview;
+}
+
+function showAdminPage(page){
+  adminSetActive(page);
+  const c=document.getElementById("adminContent");
+  const clientOptions = adminState.clients.map((cl,i)=>`<option value="${i}">${cl.id} • ${cl.name}</option>`).join("");
+  const clientCards = adminState.clients.map((cl,i)=>`
+    <div class="panel">
+      <h3>${cl.name}</h3>
+      <p><strong>ID:</strong> ${cl.id}</p>
+      <p><strong>${tr("email")}:</strong> ${cl.email}</p>
+      <p><strong>${tr("status")}:</strong> <span class="${cl.status==='Verified'?'status-pill':cl.status==='Attention'?'danger-pill':'card-status'}">${cl.status}</span></p>
+      <p><strong>KYC:</strong> ${cl.kyc}</p>
+      <p><strong>${tr("riskLevel")}:</strong> ${cl.risk}</p>
+      <button onclick="adminOpenClient(${i})">${tr("openClient")}</button>
+    </div>`).join("");
+
+  const pages = {
+    verification: `<div class="dash-top"><div class="dash-card"><h3>${tr("pendingVerification")}</h3><strong>${adminState.clients.filter(c=>c.status!=='Verified').length}</strong><p>${tr("kycQueue")}</p></div><div class="panel"><h3>${tr("actions")}</h3><button onclick="adminVerifySelected()">${tr("approveClient")}</button><button style="margin-top:10px" onclick="adminRequestDocs()">${tr("requestDocuments")}</button></div></div><div class="grid three" style="margin:0">${clientCards}</div>`,
+    clients: `<div class="panel"><h3>${tr("editClientData")}</h3><div class="grid two" style="margin:0"><select id="adminClientSelect" onchange="adminLoadClientForm()">${clientOptions}</select><button onclick="adminLoadClientForm()">${tr("loadClient")}</button></div><div id="adminClientForm" style="margin-top:18px"></div></div>`,
+    accounts: `<div class="panel"><h3>${tr("changeBalances")}</h3><select id="balanceClient">${clientOptions}</select><div class="grid two" style="margin:18px 0"><input id="newGbp" placeholder="${tr("gbpBalance")}"><input id="newEur" placeholder="${tr("eurBalance")}"></div><button onclick="adminUpdateBalances()">${tr("saveBalances")}</button></div><div class="grid three" style="margin:24px 0 0">${adminState.clients.map(cl=>`<div class="panel"><h3>${cl.name}</h3><p>${tr("gbpAccount")}: £${cl.gbp.toLocaleString()}</p><p>${tr("eurAccount")}: €${cl.eur.toLocaleString()}</p></div>`).join("")}</div>`,
+    transactions: `<div class="panel"><h3>${tr("addTransaction")}</h3><div class="grid two" style="margin:0"><select id="txClient">${clientOptions}</select><select id="txType"><option>${tr("incomingTransfer")}</option><option>${tr("outgoingTransfer")}</option><option>${tr("cardPayment")}</option><option>${tr("adjustment")}</option><option>${tr("fee")}</option></select><input id="txDesc" placeholder="${tr("description")}" value="${tr("addTransaction")}"><input id="txAmount" placeholder="${tr("amount")} e.g. +500 or -125" value="+500"></div><button onclick="adminAddTransaction()">${tr("addTransactionBtn")}</button></div><div class="transactions" style="margin-top:24px"><table><thead><tr><th>${tr("date")}</th><th>${tr("description")}</th><th>${tr("type")}</th><th>${tr("amount")}</th></tr></thead><tbody>${state.tx.map(tx=>`<tr><td>${tx[0]}</td><td>${tx[1]}</td><td>${tx[2]}</td><td>${tx[3]}</td></tr>`).join("")}</tbody></table></div>`,
+    notifications: `<div class="panel"><h3>${tr("sendNotification")}</h3><div class="grid two" style="margin:0"><select id="noteClient">${clientOptions}</select><select id="noteType"><option>${tr("information")}</option><option>${tr("warning")}</option><option>${tr("attention")}</option><option>${tr("securityAlert")}</option><option>${tr("accountUpdate")}</option></select></div><input id="noteTitle" placeholder="${tr("title")}" value="${tr("accountUpdate")}" style="margin-top:14px"><textarea id="noteMsg" placeholder="${tr("message")}" style="margin-top:14px">Please review your account information.</textarea><button style="margin-top:14px" onclick="adminSendNotification()">${tr("sendNotificationBtn")}</button></div><div class="grid two" style="margin:24px 0 0">${adminState.notifications.map(n=>`<div class="panel"><h3>${n.type}</h3><p><strong>${n.title}</strong></p><p>${n.msg}</p><small>${n.client}</small></div>`).join("") || `<div class="panel">${tr("noNotifications")}</div>`}</div>`,
+    risk: `<div class="grid three" style="margin:0">${adminState.clients.map((cl,i)=>`<div class="panel"><h3>${cl.name}</h3><p>${tr("riskLevel")}: <strong>${cl.risk}</strong></p><select id="risk${i}"><option>Low</option><option>Medium</option><option>High</option></select><button style="margin-top:12px" onclick="adminUpdateRisk(${i})">${tr("updateRisk")}</button></div>`).join("")}</div>`,
+    audit: `<div class="panel"><h3>${tr("auditLog")}</h3><div class="activity">${adminState.audit.map(a=>`<div>${a}</div>`).join("")}</div></div>`
+  };
+  c.innerHTML = pages[page] || pages.verification;
+  if(page==="clients") adminLoadClientForm();
+}
+
+function adminLoadClientForm(){
+  const i=Number(document.getElementById("adminClientSelect")?.value||0);
+  const cl=adminState.clients[i];
+  const form=document.getElementById("adminClientForm");
+  if(!form) return;
+  form.innerHTML = `<div class="grid two" style="margin:0">
+    <input id="editName" value="${cl.name}" placeholder="${tr("fullName")}">
+    <input id="editEmail" value="${cl.email}" placeholder="${tr("email")}">
+    <select id="editStatus"><option>Pending Review</option><option>Verified</option><option>Attention</option><option>Rejected</option></select>
+    <input id="editKyc" value="${cl.kyc}" placeholder="${tr("kycNote")}">
+    <input id="editGbp" value="${cl.gbp}" placeholder="${tr("gbpBalance")}">
+    <input id="editEur" value="${cl.eur}" placeholder="${tr("eurBalance")}">
+  </div><button style="margin-top:14px" onclick="adminSaveClient(${i})">${tr("saveClientData")}</button>`;
+  document.getElementById("editStatus").value=cl.status;
+}
+
+
+function openModal(type){
+  const c=document.getElementById("modalContent");
+  const templates = {
+    transferModal: `<h3>${tr("transferModalTitle")}</h3><p>${tr("transferModalText")}</p><div class="row"><input id="trName" placeholder="${tr("recipientName")}" value="Anna Kowalska"><input id="trIban" placeholder="${tr("iban")}" value="GB29 CYF2 4000 0000 1234 56"></div><div class="row"><input id="trAmount" type="number" placeholder="${tr("amount")} GBP" value="250"><select id="trType"><option>UK Faster Payment</option><option>SEPA</option><option>SWIFT</option></select></div><textarea id="trRef" placeholder="${tr("reference")}">Invoice payment</textarea><div class="modal-actions"><button onclick="confirmTransfer()">${tr("confirmTransfer")}</button><button class="outline" onclick="closeModal()">${tr("cancel")}</button></div>`,
+    exchangeModal: `<h3>${tr("exchangeModalTitle")}</h3><p>${tr("exchangeModalText")}</p><div class="row"><input id="fxAmount" type="number" value="100"><select id="fxPair"><option>GBP to EUR</option><option>EUR to GBP</option></select></div><div class="modal-actions"><button onclick="confirmExchange()">${tr("exchangeNow")}</button><button class="outline" onclick="closeModal()">${tr("cancel")}</button></div>`,
+    cardModal: `<h3>${tr("cardManagement")}</h3><p>${tr("ultraCard")} • **** 2488</p><p><span id="modalCardStatus" class="card-status ${state.cardFrozen?'frozen':''}">${state.cardFrozen?tr("frozen"):tr("active")}</span></p><div class="grid two" style="margin:18px 0"><button onclick="toggleCard(true)">${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")}</button><button onclick="createVirtualCard()">${tr("createVirtualCard")}</button><button onclick="showToast('${tr("showPin")}')">${tr("showPin")}</button><button onclick="openModal('limitsModal')">${tr("limits")}</button></div><button class="outline" onclick="closeModal()">${tr("close")}</button>`,
+    limitsModal: `<h3>${tr("limits")}</h3><div class="row"><input value="5000" id="dailyLimit"><input value="1000" id="atmLimit"></div><div class="modal-actions"><button onclick="showToast('${tr("balancesUpdated")}');closeModal()">Save limits</button><button class="outline" onclick="closeModal()">${tr("cancel")}</button></div>`,
+    investmentModal: `<h3>${tr("investmentsTitle")}</h3><p>${tr("portfolioValue")}: <strong>£${state.investments.toLocaleString()}</strong></p><div class="grid two" style="margin:18px 0"><div class="demo-card"><strong>Global ETF</strong><p>+12.4%</p></div><div class="demo-card"><strong>Bitcoin</strong><p>+4.8%</p></div></div><div class="row"><input id="invAmount" type="number" value="100"><select id="invAsset"><option>Global ETF</option><option>Bitcoin</option><option>Apple Stock</option></select></div><div class="modal-actions"><button onclick="buyInvestment()">${tr("buyAsset")}</button><button class="outline" onclick="closeModal()">${tr("close")}</button></div>`,
+    supportModal: `<h3>${tr("supportTitle")}</h3><p>${tr("supportText")}</p><input id="supSubject" placeholder="${tr("subject")}" value="Help with transfer"><textarea id="supMsg" placeholder="${tr("message")}">I need assistance with an international transfer.</textarea><div class="modal-actions"><button onclick="createTicket()">${tr("createTicket")}</button><button onclick="showToast('${tr("liveChat")}')">${tr("liveChat")}</button><button class="outline" onclick="closeModal()">${tr("close")}</button></div>`,
+    securityModal: `<h3>${tr("securityCenter")}</h3><div class="grid two" style="margin:18px 0"><div class="demo-card"><strong>2FA</strong><p><span class="status-pill">${tr("enabled")}</span></p></div><div class="demo-card"><strong>${tr("deviceTrust")}</strong><p><span class="status-pill">${tr("trusted")}</span></p></div><div class="demo-card"><strong>${tr("fraudEngine")}</strong><p><span class="status-pill">${tr("active")}</span></p></div><div class="demo-card"><strong>${tr("status")}</strong><p><span class="${state.cardFrozen?'danger-pill':'status-pill'}">${state.cardFrozen?tr("frozen"):tr("active")}</span></p></div></div><div class="modal-actions"><button onclick="showToast('${tr("runSecurityScan")}')">${tr("runSecurityScan")}</button><button onclick="toggleCard(true)">${state.cardFrozen?tr("unfreezeCard"):tr("freezeCard")}</button><button class="outline" onclick="closeModal()">${tr("close")}</button></div>`,
+    accountDetails: `<h3>${tr("accountDetails")}</h3><div class="grid two" style="margin:18px 0"><div class="demo-card"><strong>${tr("gbpAccount")}</strong><p>${tr("sortCode")}: 04-24-24</p><p>${tr("amount")}: ${money(state.gbp)}</p></div><div class="demo-card"><strong>${tr("eurAccount")}</strong><p>IBAN: GB29CYF240000000123456</p><p>${tr("amount")}: €${state.eur.toLocaleString()}</p></div></div><div class="modal-actions"><button onclick="openModal('transferModal')">${tr("sendMoney")}</button><button onclick="openModal('exchangeModal')">${tr("exchange")}</button><button class="outline" onclick="closeModal()">${tr("close")}</button></div>`,
+    businessModal: `<h3>${tr("businessBanking")}</h3><p>Invoices, team cards, payment links, bulk payments, and business analytics.</p><div class="modal-actions"><button onclick="showToast('${tr("createInvoice")}')">${tr("createInvoice")}</button><button onclick="showToast('${tr("paymentLink")}')">${tr("paymentLink")}</button><button onclick="openModal('transferModal')">${tr("bulkPayment")}</button></div>`,
+    walletModal: `<h3>${tr("walletTitle")}</h3><p>${tr("addWalletText")}</p><button onclick="showToast('${tr("addToWallet")}');closeModal()">${tr("addToWallet")}</button>`,
+    savingsModal: `<h3>${tr("savingsVault")}</h3><p>Current goal: £${state.savingsGoal.toLocaleString()} / £5,000</p><input id="saveAmount" type="number" value="50"><div class="modal-actions"><button onclick="addSavings()">${tr("addSavings")}</button><button class="outline" onclick="closeModal()">${tr("close")}</button></div>`,
+    smartFinanceModal: `<h3>${tr("smartFinance")}</h3><p>Spending analytics, budgets, recurring payments, and automated savings.</p><button onclick="showToast('${tr("createBudget")}')">${tr("createBudget")}</button>`,
+    featuresDemo: `<h3>${tr("cyfFeatures")}</h3><div class="grid two" style="margin:18px 0"><button onclick="openModal('transferModal')">${tr("transfers")}</button><button onclick="openModal('exchangeModal')">${tr("exchange")}</button><button onclick="openModal('cardModal')">${tr("cards")}</button><button onclick="openModal('investmentModal')">${tr("investments")}</button><button onclick="openModal('securityModal')">${tr("security")}</button><button onclick="openModal('supportModal')">${tr("support")}</button></div>`,
+    kycModal: `<h3>${tr("kycVerification")}</h3><p>${tr("status")}: <span class="status-pill">${tr("verified")}</span></p><button onclick="showToast('${tr("viewKyc")}')">${tr("viewKyc")}</button>`,
+    amlModal: `<h3>${tr("amlMonitoring")}</h3><p>${tr("noSuspicious")}</p><button onclick="showToast('${tr("generateAml")}')">${tr("generateAml")}</button>`,
+    fraudModal: `<h3>${tr("fraudAlerts")}</h3><p>${tr("noFraud")}</p><button onclick="showToast('${tr("runSecurityScan")}')">${tr("runSecurityScan")}</button>`,
+    gdprModal: `<h3>${tr("gdprControls")}</h3><p>${tr("companyNotice")}</p><button onclick="showToast('${tr("dataExport")}')">${tr("dataExport")}</button>`,
+    auditModal: `<h3>${tr("auditLog")}</h3><div class="activity">${state.activity.map(a=>`<div>${a}</div>`).join("")}</div>`,
+    adminModal: `<h3>${tr("adminAccessModal")}</h3><p>Role-based access control.</p><button onclick="showToast('${tr("saveAdminRole")}')">${tr("saveAdminRole")}</button>`,
+    companyRecordModal: `<h3>${tr("companyInfo")}</h3><p><strong>CYF SOLUTION LTD</strong></p><p><strong>Company number:</strong> 15936230</p><p><a href="https://find-and-update.company-information.service.gov.uk/company/15936230" target="_blank" rel="noopener">Companies House</a></p><p><strong>${tr("companyNotice")}</strong></p><button onclick="closeModal()">${tr("close")}</button>`,
+    regulatoryNoticeModal: `<h3>${tr("regulatoryNotice")}</h3><p>${tr("regulatoryNoticeText")}</p><button onclick="closeModal()">${tr("close")}</button>`
+  };
+  c.innerHTML = templates[type] || `<h3>CYF 24</h3><p>${tr("cyfFeatures")}</p><button onclick="closeModal()">${tr("close")}</button>`;
+  document.getElementById("modalBackdrop").style.display="flex";
+}
+
+
+const originalSetLang = typeof setLang === "function" ? setLang : null;
+setLang = function(lang){
+  currentLang = lang;
+  document.documentElement.lang=lang;
+  document.getElementById("enBtn")?.classList.toggle("active",lang==="en");
+  document.getElementById("plBtn")?.classList.toggle("active",lang==="pl");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key=el.getAttribute("data-i18n");
+    const value=(translations?.[lang]?.[key]) || tr(key);
+    if(value) el.textContent=value;
+  });
+  const cred = document.querySelector(".login-form p[style]");
+  if(cred) cred.textContent = tr("useCredentials");
+  localStorage.setItem("cyf24_lang",lang);
+  if(!document.getElementById("privateDashboard")?.classList.contains("hidden")){
+    const active = [...document.querySelectorAll("#privateDashboard .side-item")].findIndex(x=>x.classList.contains("active"));
+    const pages=["overview","accounts","cards","transfers","investments","security","support"];
+    showPrivatePage(pages[active] || "overview");
+  }
+  if(!document.getElementById("adminPanel")?.classList.contains("hidden")){
+    const active = [...document.querySelectorAll("#adminPanel .side-item")].findIndex(x=>x.classList.contains("active"));
+    const pages=["verification","clients","accounts","transactions","notifications","risk","audit"];
+    showAdminPage(pages[active] || "verification");
+  }
+};
+
+
+function goHome(){
+  document.getElementById("adminPanel")?.classList.add("hidden");
+  document.getElementById("privateDashboard")?.classList.add("hidden");
+  document.getElementById("publicSite")?.classList.remove("hidden");
+  closeModal();
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+function openRegistrationModal(){
+  const c=document.getElementById("modalContent");
+  c.className = "modal registration-modal";
+  c.innerHTML = `
+    <div class="registration-head">
+      <h3>${currentLang==="pl" ? "Otwórz konto CYF 24" : "Open Your CYF 24 Account"}</h3>
+      <p>${currentLang==="pl" ? "Premium onboarding dla kont GB/GBP i EUR z weryfikacją KYC." : "Premium onboarding for GB/GBP and EUR accounts with KYC verification."}</p>
+      <div class="step-row">
+        <div class="step-pill">${currentLang==="pl" ? "1. Dane" : "1. Details"}</div>
+        <div class="step-pill">${currentLang==="pl" ? "2. Konto" : "2. Account"}</div>
+        <div class="step-pill">${currentLang==="pl" ? "3. Dokumenty" : "3. Documents"}</div>
+        <div class="step-pill">4. KYC</div>
+      </div>
+    </div>
+    <div class="registration-body">
+      <p class="reg-section-title">${currentLang==="pl" ? "Dane osobowe" : "Personal information"}</p>
+      <div class="premium-form">
+        <input id="regFirst" placeholder="${currentLang==="pl" ? "Imię" : "First Name"}">
+        <input id="regLast" placeholder="${currentLang==="pl" ? "Nazwisko" : "Last Name"}">
+        <input id="regDob" placeholder="${currentLang==="pl" ? "Data urodzenia" : "Date of Birth"}">
+        <input id="regNationality" placeholder="${currentLang==="pl" ? "Obywatelstwo" : "Nationality"}">
+        <input id="regEmail" placeholder="Email">
+        <input id="regPhone" placeholder="${currentLang==="pl" ? "Numer telefonu" : "Phone Number"}">
+        <input class="full" id="regAddress" placeholder="${currentLang==="pl" ? "Adres zamieszkania" : "Residential Address"}">
+        <input id="regPostcode" placeholder="${currentLang==="pl" ? "Kod pocztowy" : "Postcode"}">
+        <select id="regCountry"><option>United Kingdom</option><option>Poland</option><option>European Union</option><option>Other</option></select>
+        <select id="regType"><option>Personal Account</option><option>Business Account</option><option>Joint Account</option></select>
+        <select id="regAccountCurrency"><option>Open GB/GBP + EUR Accounts</option><option>GB/GBP Account Only</option><option>EUR Account Only</option></select>
+        <input id="regOccupation" placeholder="${currentLang==="pl" ? "Zawód" : "Occupation"}">
+        <input id="regIncome" placeholder="${currentLang==="pl" ? "Źródło środków" : "Source of Funds"}">
+        <input id="regTax" placeholder="${currentLang==="pl" ? "Rezydencja podatkowa" : "Tax Residency"}">
+        <input class="full" id="regIdNumber" placeholder="${currentLang==="pl" ? "Numer paszportu lub dowodu" : "Passport or ID Number"}">
+      </div>
+
+      <p class="reg-section-title" style="margin-top:28px">${currentLang==="pl" ? "Wymagane dokumenty" : "Required documents"}</p>
+      <div class="document-grid">
+        <div class="document-box">Passport / National ID</div>
+        <div class="document-box">Proof of Address</div>
+        <div class="document-box">Selfie / Liveness Check</div>
+        <div class="document-box">Source of Funds</div>
+        <div class="document-box">Tax Residency</div>
+        <div class="document-box">AML Declaration</div>
+      </div>
+
+      <div class="modal-actions" style="margin-top:28px">
+        <button onclick="submitRegistration()">${currentLang==="pl" ? "Utwórz konto i rozpocznij KYC" : "Create Account & Start KYC"}</button>
+        <button class="outline" onclick="closeModal()">${tr("cancel")}</button>
+      </div>
+    </div>`;
+  document.getElementById("modalBackdrop").style.display="flex";
+}
+
+const originalCloseModal = closeModal;
+closeModal = function(){
+  document.getElementById("modalBackdrop").style.display="none";
+  const c=document.getElementById("modalContent");
+  if(c) c.className = "modal";
+};
+
+
+let onboardingStep = 1;
+let kycApplication = {
+  firstName:"", lastName:"", dob:"", nationality:"", email:"", phone:"", address:"", postcode:"",
+  country:"United Kingdom", accountType:"Personal Account", accountCurrency:"Open GB/GBP + EUR Accounts",
+  occupation:"", sourceFunds:"", taxResidency:"", idNumber:"",
+  passportFront:"", passportBack:"", selfie:"", status:"Not submitted"
+};
+
+function fileToDataUrl(input, key, previewId){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    kycApplication[key] = reader.result;
+    const box = document.getElementById(previewId);
+    if(box) box.innerHTML = `<img src="${reader.result}" alt="${key} preview">`;
+  };
+  reader.readAsDataURL(file);
+}
+function collectOnboardingFields(){
+  ["firstName","lastName","dob","nationality","email","phone","address","postcode","country","accountType","accountCurrency","occupation","sourceFunds","taxResidency","idNumber"].forEach(id=>{
+    const el=document.getElementById("ob_"+id);
+    if(el) kycApplication[id]=el.value;
+  });
+}
+function openRegistrationModal(){
+  onboardingStep = 1;
+  renderOnboarding();
+  document.getElementById("modalBackdrop").style.display="flex";
+}
+function renderOnboarding(){
+  const c=document.getElementById("modalContent");
+  c.className = "modal bank-onboarding";
+  const L = (typeof currentLang !== "undefined" && currentLang === "pl") || document.documentElement.lang === "pl";
+  const stepTitles = L ? ["Dane","Konto","Finanse","Dokumenty","Podsumowanie"] : ["Details","Account","Financial","Documents","Review"];
+  const progress = stepTitles.map((s,i)=>`<div class="onboarding-step ${onboardingStep===i+1?'active':''}">${i+1}. ${s}</div>`).join("");
+  let body = "";
+  if(onboardingStep===1){
+    body = `<div class="bank-form-grid">
+      <input id="ob_firstName" placeholder="${L?'Imię':'First name'}" value="${kycApplication.firstName}">
+      <input id="ob_lastName" placeholder="${L?'Nazwisko':'Last name'}" value="${kycApplication.lastName}">
+      <input id="ob_dob" placeholder="${L?'Data urodzenia':'Date of birth'}" value="${kycApplication.dob}">
+      <input id="ob_nationality" placeholder="${L?'Obywatelstwo':'Nationality'}" value="${kycApplication.nationality}">
+      <input id="ob_email" placeholder="Email" value="${kycApplication.email}">
+      <input id="ob_phone" placeholder="${L?'Numer telefonu':'Phone number'}" value="${kycApplication.phone}">
+      <input class="full" id="ob_address" placeholder="${L?'Adres zamieszkania':'Residential address'}" value="${kycApplication.address}">
+      <input id="ob_postcode" placeholder="${L?'Kod pocztowy':'Postcode'}" value="${kycApplication.postcode}">
+      <select id="ob_country"><option>United Kingdom</option><option>Poland</option><option>European Union</option><option>Other</option></select>
+    </div>`;
+  } else if(onboardingStep===2){
+    body = `<div class="bank-form-grid">
+      <div class="field-card full"><strong>${L?'Typ konta':'Account type'}</strong><p>${L?'Wybierz typ rachunku bankowego.':'Choose the bank account profile.'}</p></div>
+      <select id="ob_accountType"><option>Personal Account</option><option>Business Account</option><option>Joint Account</option></select>
+      <select id="ob_accountCurrency"><option>Open GB/GBP + EUR Accounts</option><option>GB/GBP Account Only</option><option>EUR Account Only</option></select>
+      <div class="field-card"><strong>GB/GBP Account</strong><p>Sort code, account number, Faster Payments.</p></div>
+      <div class="field-card"><strong>EUR Account</strong><p>IBAN-ready EUR wallet for SEPA payments.</p></div>
+    </div>`;
+  } else if(onboardingStep===3){
+    body = `<div class="bank-form-grid">
+      <input id="ob_occupation" placeholder="${L?'Zawód':'Occupation'}" value="${kycApplication.occupation}">
+      <input id="ob_sourceFunds" placeholder="${L?'Źródło środków':'Source of funds'}" value="${kycApplication.sourceFunds}">
+      <input id="ob_taxResidency" placeholder="${L?'Rezydencja podatkowa':'Tax residency'}" value="${kycApplication.taxResidency}">
+      <input id="ob_idNumber" placeholder="${L?'Numer dokumentu':'Passport or ID number'}" value="${kycApplication.idNumber}">
+      <div class="field-card full"><strong>AML / KYC</strong><p>${L?'Dane potrzebne do weryfikacji klienta i zgodności.':'These details are required for customer verification and compliance review.'}</p></div>
+    </div>`;
+  } else if(onboardingStep===4){
+    body = `<div class="kyc-preview-grid">
+      <div class="upload-zone"><input type="file" accept="image/*" onchange="fileToDataUrl(this,'passportFront','passportFrontPreview')"><div id="passportFrontPreview">${kycApplication.passportFront?`<img src="${kycApplication.passportFront}">`:`<div><div class="upload-label">${L?'Przód paszportu / ID':'Passport / ID front'}</div><p>${L?'Kliknij aby dodać zdjęcie':'Click to upload photo'}</p></div>`}</div></div>
+      <div class="upload-zone"><input type="file" accept="image/*" onchange="fileToDataUrl(this,'passportBack','passportBackPreview')"><div id="passportBackPreview">${kycApplication.passportBack?`<img src="${kycApplication.passportBack}">`:`<div><div class="upload-label">${L?'Tył dokumentu':'ID back side'}</div><p>${L?'Kliknij aby dodać zdjęcie':'Click to upload photo'}</p></div>`}</div></div>
+      <div class="upload-zone"><input type="file" accept="image/*" onchange="fileToDataUrl(this,'selfie','selfiePreview')"><div id="selfiePreview">${kycApplication.selfie?`<img src="${kycApplication.selfie}">`:`<div><div class="upload-label">Selfie / Liveness</div><p>${L?'Dodaj selfie':'Upload selfie'}</p></div>`}</div></div>
+    </div>`;
+  } else {
+    const name = `${kycApplication.firstName} ${kycApplication.lastName}`.trim() || "New client";
+    body = `<div class="bank-form-grid">
+      <div class="field-card"><strong>${L?'Klient':'Client'}</strong><p>${name}</p><p>${kycApplication.email || "—"}</p></div>
+      <div class="field-card"><strong>${L?'Rachunki':'Accounts'}</strong><p>${kycApplication.accountCurrency}</p><p>${kycApplication.accountType}</p></div>
+      <div class="field-card"><strong>KYC</strong><p>${kycApplication.passportFront?'✓ ID front uploaded':'• ID front missing'}</p><p>${kycApplication.selfie?'✓ Selfie uploaded':'• Selfie missing'}</p></div>
+      <div class="field-card"><strong>${L?'Status':'Status'}</strong><p>${kycApplication.status}</p></div>
+    </div>`;
+  }
+  c.innerHTML = `<div class="bank-onboarding-head"><h3>${L?'Otwórz konto CYF 24':'Open CYF 24 Account'}</h3><p>${L?'Profesjonalny onboarding jak w bankowości cyfrowej.':'Professional digital banking onboarding experience.'}</p><div class="onboarding-progress">${progress}</div></div><div class="bank-onboarding-body">${body}<div class="onboarding-actions"><button class="outline" onclick="onboardingBack()">${L?'Wstecz':'Back'}</button><div><button class="outline" onclick="closeModal()">${L?'Zamknij':'Close'}</button><button onclick="onboardingNext()">${onboardingStep===5?(L?'Wyślij wniosek':'Submit Application'):(L?'Dalej':'Next')}</button></div></div></div>`;
+  ["country","accountType","accountCurrency"].forEach(id=>{const el=document.getElementById("ob_"+id); if(el && kycApplication[id]) el.value=kycApplication[id];});
+}
+function onboardingNext(){
+  collectOnboardingFields();
+  if(onboardingStep < 5){ onboardingStep++; renderOnboarding(); return; }
+  kycApplication.status = "Submitted for admin review";
+  if(typeof adminState !== "undefined" && adminState.clients && adminState.clients[0]){
+    adminState.clients[0].status = "Pending Review";
+    adminState.clients[0].kyc = "KYC submitted with document photos";
+    adminState.clients[0].name = `${kycApplication.firstName} ${kycApplication.lastName}`.trim() || adminState.clients[0].name;
+    adminState.clients[0].email = kycApplication.email || adminState.clients[0].email;
+    adminState.audit.unshift("New KYC application submitted with document images");
+  }
+  closeModal();
+  showToast(document.documentElement.lang==="pl" ? "Wniosek wysłany do weryfikacji." : "Application submitted for verification.");
+}
+function onboardingBack(){ collectOnboardingFields(); if(onboardingStep > 1){ onboardingStep--; renderOnboarding(); } else closeModal(); }
+
+if(typeof showAdminPage === "function"){
+  const previousShowAdminPage = showAdminPage;
+  showAdminPage = function(page){
+    if(page !== "documents"){ previousShowAdminPage(page); return; }
+    document.querySelectorAll("#adminPanel .side-item").forEach(x=>x.classList.remove("active"));
+    const item=[...document.querySelectorAll("#adminPanel .side-item")].find(x=>x.textContent.trim()==="KYC Documents");
+    if(item) item.classList.add("active");
+    const app=kycApplication, c=document.getElementById("adminContent");
+    c.innerHTML = `<div class="dash-top"><div class="dash-card"><h3>KYC Documents</h3><strong>${app.status || "Not submitted"}</strong><p>Client verification files and identity photos.</p></div><div class="panel"><h3>Admin Actions</h3><button onclick="adminVerifySelected()">Approve Verification</button><button style="margin-top:10px" onclick="adminRequestDocs()">Request More Documents</button></div></div><div class="grid two" style="margin:0"><div class="panel"><h3>Client Data</h3><p><strong>Name:</strong> ${(app.firstName||"")+" "+(app.lastName||"")}</p><p><strong>Email:</strong> ${app.email||"—"}</p><p><strong>Phone:</strong> ${app.phone||"—"}</p><p><strong>Address:</strong> ${app.address||"—"}</p><p><strong>Nationality:</strong> ${app.nationality||"—"}</p><p><strong>ID number:</strong> ${app.idNumber||"—"}</p><p><strong>Source of funds:</strong> ${app.sourceFunds||"—"}</p></div><div class="panel"><h3>Account Request</h3><p><strong>Type:</strong> ${app.accountType||"—"}</p><p><strong>Accounts:</strong> ${app.accountCurrency||"—"}</p><p><strong>Tax residency:</strong> ${app.taxResidency||"—"}</p><p><strong>Occupation:</strong> ${app.occupation||"—"}</p></div></div><div class="admin-doc-grid"><div class="admin-doc-card"><h3>Passport / ID Front</h3>${app.passportFront?`<img src="${app.passportFront}">`:"<p>No file uploaded.</p>"}</div><div class="admin-doc-card"><h3>ID Back Side</h3>${app.passportBack?`<img src="${app.passportBack}">`:"<p>No file uploaded.</p>"}</div><div class="admin-doc-card"><h3>Selfie / Liveness</h3>${app.selfie?`<img src="${app.selfie}">`:"<p>No file uploaded.</p>"}</div></div>`;
+  }
+}
+
+
+function openLoginModal(){
+  const c=document.getElementById("modalContent");
+  c.className = "modal";
+  const L = document.documentElement.lang === "pl";
+  c.innerHTML = `
+    <h3>${L ? "Logowanie do konta" : "Account Login"}</h3>
+    <p>${L ? "Zaloguj się jako klient lub administrator." : "Sign in as a client or administrator."}</p>
+    <input id="modalEmail" placeholder="Email or Account ID" style="margin-top:12px">
+    <input id="modalPassword" placeholder="Password" type="password" style="margin-top:12px">
+    <div class="modal-actions">
+      <button onclick="loginRouterFromModal()">${L ? "Zaloguj bezpiecznie" : "Login Securely"}</button>
+      <button class="outline" onclick="openRegistrationModal()">${L ? "Utwórz konto" : "Create Account"}</button>
+      <button class="outline" onclick="closeModal()">${L ? "Zamknij" : "Close"}</button>
+    </div>
+    <p id="modalLoginMsg" style="display:none;margin-top:14px;font-weight:800"></p>
+    
+  `;
+  document.getElementById("modalBackdrop").style.display="flex";
+}
+
+function loginRouterFromModal(){
+  const email=(document.getElementById("modalEmail")?.value||"").trim();
+  const password=(document.getElementById("modalPassword")?.value||"").trim();
+  const msg=document.getElementById("modalLoginMsg");
+  const L = document.documentElement.lang === "pl";
+  if(email==="admin@cyf24.com" && password==="admin1234"){
+    if(msg){msg.style.display="block";msg.style.color="#16a34a";msg.textContent=L?"Dostęp admina przyznany.":"Admin access granted.";}
+    setTimeout(()=>{closeModal(); adminLogin();},180);
+    return;
+  }
+  if(email==="client@cyf24.com" && password==="demo1234"){
+    if(msg){msg.style.display="block";msg.style.color="#16a34a";msg.textContent=L?"Otwieranie panelu klienta.":"Opening client dashboard.";}
+    setTimeout(()=>{
+      closeModal();
+      document.getElementById("publicSite")?.classList.add("hidden");
+      document.getElementById("adminPanel")?.classList.add("hidden");
+      document.getElementById("privateDashboard")?.classList.remove("hidden");
+      showPrivatePage("overview");
+      window.scrollTo({top:0,behavior:"auto"});
+    },180);
+    return;
+  }
+  if(msg){msg.style.display="block";msg.style.color="#dc2626";msg.textContent=L?"Nieprawidłowy email lub hasło.":"Wrong email or password.";}
+}
+
+function requiredValue(id){
+  const el=document.getElementById("ob_"+id);
+  return el ? String(el.value || "").trim() : "";
+}
+function markMissing(ids){
+  ids.forEach(id=>{
+    const el=document.getElementById("ob_"+id);
+    if(el){el.style.borderColor="#ef4444";el.style.boxShadow="0 0 0 4px rgba(239,68,68,.12)";}
+  });
+}
+function clearMissing(){
+  document.querySelectorAll('[id^="ob_"]').forEach(el=>{el.style.borderColor="#dbe3ef";el.style.boxShadow=""});
+}
+function validateOnboardingStep(){
+  clearMissing();
+  const L = document.documentElement.lang === "pl";
+  if(onboardingStep===1){
+    const ids=["firstName","lastName","dob","nationality","email","phone","address","postcode"];
+    const missing=ids.filter(id=>!requiredValue(id));
+    if(missing.length){markMissing(missing);showToast(L?"Uzupełnij wymagane dane osobowe.":"Please complete required personal details.");return false;}
+  }
+  if(onboardingStep===3){
+    const ids=["occupation","sourceFunds","taxResidency","idNumber"];
+    const missing=ids.filter(id=>!requiredValue(id));
+    if(missing.length){markMissing(missing);showToast(L?"Uzupełnij dane finansowe i dokumentu.":"Please complete financial and document details.");return false;}
+  }
+  if(onboardingStep===4){
+    if(!kycApplication.passportFront || !kycApplication.selfie){
+      showToast(L?"Dodaj zdjęcie dokumentu i selfie.":"Please upload ID/passport front and selfie.");
+      return false;
+    }
+  }
+  return true;
+}
+
+const previousOnboardingNext = typeof onboardingNext === "function" ? onboardingNext : null;
+onboardingNext = function(){
+  collectOnboardingFields();
+  if(!validateOnboardingStep()) return;
+  if(onboardingStep < 5){ onboardingStep++; renderOnboarding(); return; }
+  kycApplication.status = "Submitted for admin review";
+  if(typeof adminState !== "undefined" && adminState.clients && adminState.clients[0]){
+    adminState.clients[0].status = "Pending Review";
+    adminState.clients[0].kyc = "KYC submitted with document photos";
+    adminState.clients[0].name = `${kycApplication.firstName} ${kycApplication.lastName}`.trim() || adminState.clients[0].name;
+    adminState.clients[0].email = kycApplication.email || adminState.clients[0].email;
+    adminState.audit.unshift("New KYC application submitted with document images");
+  }
+  closeModal();
+  showToast(document.documentElement.lang==="pl" ? "Wniosek wysłany do weryfikacji." : "Application submitted for verification.");
+};
+
+/* faster nav */
+function goHome(){
+  document.getElementById("adminPanel")?.classList.add("hidden");
+  document.getElementById("privateDashboard")?.classList.add("hidden");
+  document.getElementById("publicSite")?.classList.remove("hidden");
+  closeModal();
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+
+/* CYF24 registration + admin transactions patch */
+const countryList = [
+  "United Kingdom","Poland","Ukraine","Germany","France","Spain","Italy","Netherlands","Belgium","Ireland",
+  "Portugal","Sweden","Norway","Denmark","Finland","Czech Republic","Slovakia","Romania","Bulgaria",
+  "Lithuania","Latvia","Estonia","United States","Canada","Australia","Other"
+];
+
+const employmentList = [
+  "Employed full-time","Employed part-time","Self-employed","Company director","Business owner",
+  "Freelancer / Contractor","Student","Retired / Pensioner","Unemployed","Homemaker","Investor",
+  "Temporary worker","Other"
+];
+
+if(typeof kycApplication !== "undefined"){
+  kycApplication.password = kycApplication.password || "";
+  kycApplication.employmentType = kycApplication.employmentType || "";
+}
+
+function opts(list, selected){
+  return list.map(x => `<option ${x===selected?'selected':''}>${x}</option>`).join("");
+}
+
+function renderOnboarding(){
+  const c=document.getElementById("modalContent");
+  c.className = "modal bank-onboarding";
+  const L = document.documentElement.lang === "pl";
+  const stepTitles = L ? ["Dane","Konto","Zatrudnienie","Dokumenty","Podsumowanie"] : ["Details","Account","Employment","Documents","Review"];
+  const progress = stepTitles.map((s,i)=>`<div class="onboarding-step ${onboardingStep===i+1?'active':''}">${i+1}. ${s}</div>`).join("");
+  let body = "";
+
+  if(onboardingStep===1){
+    body = `<div class="bank-form-grid">
+      <input id="ob_firstName" placeholder="${L?'Imię':'First name'}" value="${kycApplication.firstName || ''}">
+      <input id="ob_lastName" placeholder="${L?'Nazwisko':'Last name'}" value="${kycApplication.lastName || ''}">
+      <input id="ob_dob" placeholder="${L?'Data urodzenia (DD/MM/YYYY)':'Date of birth (DD/MM/YYYY)'}" value="${kycApplication.dob || ''}">
+      <input id="ob_nationality" placeholder="${L?'Obywatelstwo':'Nationality'}" value="${kycApplication.nationality || ''}">
+      <input id="ob_email" placeholder="Email" value="${kycApplication.email || ''}">
+      <input id="ob_phone" placeholder="${L?'Numer telefonu':'Phone number'}" value="${kycApplication.phone || ''}">
+      <input class="full" id="ob_address" placeholder="${L?'Adres zamieszkania':'Residential address'}" value="${kycApplication.address || ''}">
+      <input id="ob_postcode" placeholder="${L?'Kod pocztowy':'Postcode'}" value="${kycApplication.postcode || ''}">
+      <select id="ob_country">${opts(countryList, kycApplication.country || 'United Kingdom')}</select>
+    </div>`;
+  } else if(onboardingStep===2){
+    body = `<div class="bank-form-grid">
+      <div class="field-card full"><strong>${L?'Typ konta i hasło':'Account type and password'}</strong><p>${L?'Wybierz konto oraz ustaw swoje hasło do logowania.':'Choose your account and create your login password.'}</p></div>
+      <select id="ob_accountType"><option ${kycApplication.accountType==='Personal Account'?'selected':''}>Personal Account</option><option ${kycApplication.accountType==='Business Account'?'selected':''}>Business Account</option><option ${kycApplication.accountType==='Joint Account'?'selected':''}>Joint Account</option></select>
+      <select id="ob_accountCurrency"><option ${kycApplication.accountCurrency==='Open GB/GBP + EUR Accounts'?'selected':''}>Open GB/GBP + EUR Accounts</option><option ${kycApplication.accountCurrency==='GB/GBP Account Only'?'selected':''}>GB/GBP Account Only</option><option ${kycApplication.accountCurrency==='EUR Account Only'?'selected':''}>EUR Account Only</option></select>
+      <input id="ob_password" type="password" placeholder="${L?'Utwórz hasło':'Create account password'}" value="${kycApplication.password || ''}">
+      <input id="ob_confirmPassword" type="password" placeholder="${L?'Powtórz hasło':'Confirm password'}" value="${kycApplication.password || ''}">
+      <div class="field-card"><strong>GB/GBP Account</strong><p>Sort code, account number, Faster Payments.</p></div>
+      <div class="field-card"><strong>EUR Account</strong><p>IBAN-ready EUR wallet for SEPA payments.</p></div>
+    </div>`;
+  } else if(onboardingStep===3){
+    body = `<div class="bank-form-grid">
+      <select id="ob_employmentType">${opts(employmentList, kycApplication.employmentType || '')}</select>
+      <input id="ob_occupation" placeholder="${L?'Stanowisko / zawód':'Job title / occupation'}" value="${kycApplication.occupation || ''}">
+      <input id="ob_sourceFunds" placeholder="${L?'Źródło środków':'Source of funds'}" value="${kycApplication.sourceFunds || ''}">
+      <input id="ob_taxResidency" placeholder="${L?'Rezydencja podatkowa':'Tax residency'}" value="${kycApplication.taxResidency || ''}">
+      <input id="ob_idNumber" placeholder="${L?'Numer dokumentu':'Passport or ID number'}" value="${kycApplication.idNumber || ''}">
+      <div class="field-card full"><strong>AML / KYC</strong><p>${L?'Dane potrzebne do weryfikacji klienta i zgodności.':'These details are required for customer verification and compliance review.'}</p></div>
+    </div>`;
+  } else if(onboardingStep===4){
+    body = `<div class="kyc-preview-grid">
+      <div class="upload-zone"><input type="file" accept="image/*" onchange="fileToDataUrl(this,'passportFront','passportFrontPreview')"><div id="passportFrontPreview">${kycApplication.passportFront?`<img src="${kycApplication.passportFront}">`:`<div><div class="upload-label">${L?'Przód paszportu / ID':'Passport / ID front'}</div><p>${L?'Kliknij aby dodać zdjęcie':'Click to upload photo'}</p></div>`}</div></div>
+      <div class="upload-zone"><input type="file" accept="image/*" onchange="fileToDataUrl(this,'passportBack','passportBackPreview')"><div id="passportBackPreview">${kycApplication.passportBack?`<img src="${kycApplication.passportBack}">`:`<div><div class="upload-label">${L?'Tył dokumentu':'ID back side'}</div><p>${L?'Kliknij aby dodać zdjęcie':'Click to upload photo'}</p></div>`}</div></div>
+      <div class="upload-zone"><input type="file" accept="image/*" onchange="fileToDataUrl(this,'selfie','selfiePreview')"><div id="selfiePreview">${kycApplication.selfie?`<img src="${kycApplication.selfie}">`:`<div><div class="upload-label">Selfie / Liveness</div><p>${L?'Dodaj selfie':'Upload selfie'}</p></div>`}</div></div>
+    </div>`;
+  } else {
+    const name = `${kycApplication.firstName || ''} ${kycApplication.lastName || ''}`.trim() || "New client";
+    body = `<div class="bank-form-grid">
+      <div class="field-card"><strong>${L?'Klient':'Client'}</strong><p>${name}</p><p>${kycApplication.email || "—"}</p></div>
+      <div class="field-card"><strong>${L?'Rachunki':'Accounts'}</strong><p>${kycApplication.accountCurrency}</p><p>${kycApplication.accountType}</p></div>
+      <div class="field-card"><strong>${L?'Zatrudnienie':'Employment'}</strong><p>${kycApplication.employmentType || "—"}</p><p>${kycApplication.occupation || "—"}</p></div>
+      <div class="field-card"><strong>KYC</strong><p>${kycApplication.passportFront?'✓ ID front uploaded':'• ID front missing'}</p><p>${kycApplication.selfie?'✓ Selfie uploaded':'• Selfie missing'}</p></div>
+    </div>`;
+  }
+
+  c.innerHTML = `<div class="bank-onboarding-head"><h3>${L?'Otwórz konto CYF 24':'Open CYF 24 Account'}</h3><p>${L?'Szybka, bankowa rejestracja online.':'Fast digital banking registration.'}</p><div class="onboarding-progress">${progress}</div></div><div class="bank-onboarding-body">${body}<div class="onboarding-actions"><button class="outline" onclick="onboardingBack()">${L?'Wstecz':'Back'}</button><div><button class="outline" onclick="closeModal()">${L?'Zamknij':'Close'}</button><button onclick="onboardingNext()">${onboardingStep===5?(L?'Wyślij wniosek':'Submit Application'):(L?'Dalej':'Next')}</button></div></div></div>`;
+}
+
+function collectOnboardingFields(){
+  ["firstName","lastName","dob","nationality","email","phone","address","postcode","country","accountType","accountCurrency","employmentType","occupation","sourceFunds","taxResidency","idNumber","password"].forEach(id=>{
+    const el=document.getElementById("ob_"+id);
+    if(el) kycApplication[id]=el.value;
+  });
+}
+
+function validateOnboardingStep(){
+  clearMissing();
+  const L = document.documentElement.lang === "pl";
+  if(onboardingStep===1){
+    const ids=["firstName","lastName","dob","nationality","email","phone","address","postcode","country"];
+    const missing=ids.filter(id=>!requiredValue(id));
+    if(missing.length){markMissing(missing);showToast(L?"Uzupełnij wymagane dane osobowe.":"Please complete required personal details.");return false;}
+  }
+  if(onboardingStep===2){
+    const pass=document.getElementById("ob_password")?.value || "";
+    const confirm=document.getElementById("ob_confirmPassword")?.value || "";
+    const missing=[];
+    if(!requiredValue("accountType")) missing.push("accountType");
+    if(!requiredValue("accountCurrency")) missing.push("accountCurrency");
+    if(!pass || pass.length < 8) missing.push("password");
+    if(pass !== confirm) missing.push("confirmPassword");
+    if(missing.length){markMissing(missing);showToast(L?"Hasło musi mieć min. 8 znaków i być takie samo.":"Password must be at least 8 characters and match confirmation.");return false;}
+  }
+  if(onboardingStep===3){
+    const ids=["employmentType","occupation","sourceFunds","taxResidency","idNumber"];
+    const missing=ids.filter(id=>!requiredValue(id));
+    if(missing.length){markMissing(missing);showToast(L?"Uzupełnij zatrudnienie, źródło środków i dokument.":"Please complete employment, source of funds and document details.");return false;}
+  }
+  if(onboardingStep===4){
+    if(!kycApplication.passportFront || !kycApplication.selfie){
+      showToast(L?"Dodaj zdjęcie dokumentu i selfie.":"Please upload ID/passport front and selfie.");
+      return false;
+    }
+  }
+  return true;
+}
+
+/* Admin panel explanations and transaction editor */
+let editingTxIndex = null;
+
+function txRowsAdmin(){
+  return state.tx.map((tx,i)=>`<tr><td>${tx[0]}</td><td>${tx[1]}</td><td>${tx[2]}</td><td>${tx[3]}</td><td><button onclick="adminEditTransaction(${i})">Edit</button><button class="outline" onclick="adminDeleteTransaction(${i})" style="margin-left:8px">Delete</button></td></tr>`).join("");
+}
+
+function adminPanelIntro(title, text){
+  return `<div class="panel" style="background:rgba(37,99,235,.16)"><h3>${title}</h3><p>${text}</p></div>`;
+}
+
+const originalShowAdminPageV2 = typeof showAdminPage === "function" ? showAdminPage : null;
+showAdminPage = function(page){
+  if(page === "transactions"){
+    document.querySelectorAll("#adminPanel .side-item").forEach(x=>x.classList.remove("active"));
+    const items=[...document.querySelectorAll("#adminPanel .side-item")];
+    const item=items.find(x=>x.textContent.includes("Transactions"));
+    if(item) item.classList.add("active");
+    const c=document.getElementById("adminContent");
+    const clientOptions = adminState.clients.map((cl,i)=>`<option value="${i}">${cl.id} • ${cl.name}</option>`).join("");
+    c.innerHTML = `${adminPanelIntro("Transactions", "Create, edit or remove client banking transactions. Changes are reflected in the client account history.")}
+      <div class="panel"><h3 id="txFormTitle">Add Transaction</h3>
+      <div class="grid two" style="margin:0">
+        <select id="txClient">${clientOptions}</select>
+        <select id="txType"><option>Incoming Transfer</option><option>Outgoing Transfer</option><option>Card Payment</option><option>Adjustment</option><option>Fee</option></select>
+        <input id="txDate" placeholder="Date" value="Today">
+        <input id="txDesc" placeholder="Description" value="Manual bank transaction">
+        <input id="txAmount" placeholder="Amount e.g. +500 or -125" value="+500">
+      </div>
+      <button onclick="adminSaveTransaction()" style="margin-top:14px">Save Transaction</button>
+      <button class="outline" onclick="adminClearTransactionForm()" style="margin-top:14px">Clear</button>
+      </div>
+      <div class="transactions" style="margin-top:24px"><table><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Actions</th></tr></thead><tbody>${txRowsAdmin()}</tbody></table></div>`;
+    return;
+  }
+  if(originalShowAdminPageV2) originalShowAdminPageV2(page);
+  const c=document.getElementById("adminContent");
+  if(!c) return;
+  const explain = {
+    verification:["Verification","Review new client applications, approve identity checks, or request extra documents."],
+    documents:["KYC Documents","View uploaded passport/ID photos, selfie, and submitted customer data."],
+    clients:["Client Data","Edit personal details, email, KYC status and internal customer notes."],
+    accounts:["Accounts","Change GB/GBP and EUR balances assigned to a client profile."],
+    notifications:["Notifications","Send information, warnings, attention notices, security alerts or account updates."],
+    risk:["Risk / AML","Set client risk level and review AML status."],
+    audit:["Audit Log","See a record of important admin actions."]
+  };
+  if(explain[page]){
+    c.insertAdjacentHTML("afterbegin", adminPanelIntro(explain[page][0], explain[page][1]));
+  }
+};
+
+function adminSaveTransaction(){
+  const date=document.getElementById("txDate").value || "Today";
+  const desc=document.getElementById("txDesc").value || "Transaction";
+  const type=document.getElementById("txType").value || "Adjustment";
+  const amount=document.getElementById("txAmount").value || "+0";
+  const tx=[date,desc,type,amount];
+  if(editingTxIndex === null){
+    state.tx.unshift(tx);
+    adminState.audit.unshift(`Transaction added: ${desc} ${amount}`);
+  } else {
+    state.tx[editingTxIndex]=tx;
+    adminState.audit.unshift(`Transaction edited: ${desc} ${amount}`);
+  }
+  editingTxIndex=null;
+  updateUI();
+  showToast("Transaction saved.");
+  showAdminPage("transactions");
+}
+
+function adminEditTransaction(i){
+  editingTxIndex=i;
+  const tx=state.tx[i];
+  document.getElementById("txFormTitle").textContent="Edit Transaction";
+  document.getElementById("txDate").value=tx[0];
+  document.getElementById("txDesc").value=tx[1];
+  document.getElementById("txType").value=tx[2];
+  document.getElementById("txAmount").value=tx[3];
+  window.scrollTo({top:0,behavior:"auto"});
+}
+
+function adminDeleteTransaction(i){
+  const removed=state.tx.splice(i,1)[0];
+  adminState.audit.unshift(`Transaction deleted: ${removed[1]} ${removed[3]}`);
+  updateUI();
+  showToast("Transaction deleted.");
+  showAdminPage("transactions");
+}
+
+function adminClearTransactionForm(){
+  editingTxIndex=null;
+  document.getElementById("txFormTitle").textContent="Add Transaction";
+  document.getElementById("txDate").value="Today";
+  document.getElementById("txDesc").value="";
+  document.getElementById("txAmount").value="";
+}
+
+updateUI();
+setLang(localStorage.getItem("cyf24_lang")||"en");
+</script>
+</body>
+</html>

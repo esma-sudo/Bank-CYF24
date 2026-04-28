@@ -1,0 +1,18 @@
+CYF 24 QA Final Build
+
+Checks performed:
+- JavaScript syntax check: PASSED
+- Button/onclick function check: PASSED
+- Missing button functions: 0
+- Visible demo/admin credentials on login screen: removed
+- Client login modal: present
+- Account registration modal: present
+- KYC upload flow: present
+- Client dashboard: present
+- Admin dashboard: present
+- Admin transaction add/edit/delete: present
+- Admin KYC Documents section: present
+- Home / Logout controls: present
+
+Known limitation:
+This static HTML version stores demo state only in the browser session. For real persistent storage, use the backend starter package with a database and secure server.
